@@ -23,10 +23,11 @@ function tone(id){
  o.connect(m).connect(audio.destination);voices++;
  o.onended=()=>{voices--;o.disconnect();m.disconnect()};o.start(t);o.stop(t+d)
 }
-function show(s){
- if(mode==='play'&&s==='choose'){
-  for(const key of held)if(!key.startsWith('Arrow')&&!['KeyW','KeyA','KeyS','KeyD'].includes(key))held.delete(key)
- }else if(s!=='play'||mode!=='choose')held.clear();
+function show(s,{resume=false}={}){
+ // Keep directions within a run. A restart from the pause menu is a new run.
+ if(resume||s==='pause'||(mode==='play'&&s==='choose')||(mode==='choose'&&s==='play')){
+  for(const key of held)if(!isWalk(key))held.delete(key)
+ }else held.clear();
  if(s!=='after')walkKeys.clear();
  if(s==='home'){s='lodge';returnHome()}
  $('lodge').hidden=s!=='lodge';
@@ -77,7 +78,7 @@ function pause(){
  if(!g||!['play','choose','pause'].includes(mode))return;
  $('pauseKit').textContent=g.kit?kitDetails(g.kit.id):'';
  if(mode!=='pause'){pauseFrom=mode;$('build').textContent=summary()||'WASD · 방향키 이동　 Space 회피';show('pause')}
- else show(pauseFrom)
+ else show(pauseFrom,{resume:true})
 }
 function finish(){
  if(g.end!==undefined)return;
@@ -103,6 +104,7 @@ window.addEventListener('keydown',e=>{
  if(e.target.id==='volume'&&mode==='pause'&&k.startsWith('Arrow')){
   $('volume').value=+$('volume').value+(['ArrowRight','ArrowUp'].includes(k)?5:-5);$('volume').dispatchEvent(new Event('change'));return
  }
+ if(mode==='pause'&&pauseFrom==='play'&&isWalk(k)){held.add(k);return}
  if(mode==='after'&&book.which==='intro'&&k==='KeyE'){
   if(!book.row&&!book.spoke){
    book.spoke=true;$('storyline').textContent='유노　“누가 먼저 마법제가 되는지, 여기서 한 약속은 잊지 마.”';
