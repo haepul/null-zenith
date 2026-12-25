@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Null &amp; Zenith · Demo v0.1.0</title><link rel="icon" href="data:,"><link rel="stylesheet" href="game.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="day08.css"><link rel="stylesheet" href="lodge.css"><link rel="stylesheet" href="challenge.css"><link rel="stylesheet" href="guide.css"></head>
+<body><main id="stage">
+<canvas id="screen" width="320" height="180"></canvas>
+<section id="titleScreen">
+ <div class="prologue">검은 폭우 기사단　 /　 첫 임무</div>
+ <h1>Null <i>&amp;</i> Zenith</h1>
+ <div class="subtitle">안개에 잠긴 소시 마을</div>
+ <button id="enterHub" class="go">아지트로 <small>Enter</small></button>
+ <footer>블랙 클로버 비공식 팬게임　 ·　 Demo v0.1.0</footer>
+ </section>
+ <div id="lodge" hidden>
+ <div class="plaque">검은 폭우 아지트</div><div id="objective"></div>
+ <button id="near" hidden></button><div id="talk" hidden></div>
+ <nav id="shortcuts"><span>WASD · 방향키 이동</span><button data-page="board">M　임무 게시판</button><button data-page="people">C　단원 기록장</button><button data-page="skills">B　기술 도감</button><button data-page="practice">T　훈련장</button></nav>
+</div>
+<section id="ledger" hidden><article><header><h2 id="caption"></h2><span id="sub"></span><button id="leave">닫기　Esc</button></header>
+<div id="spread"></div><div id="ribbon"></div></article></section>
+<section id="home" hidden>
+<div class="route">검은 폭우　/　출동 준비</div>
+ <h2>임무 게시판</h2>
+ <aside id="journal">
+ <h3>기사단 기록</h3><div id="statsLog"></div>
+ </aside>
+ <div id="paths"><button data-path="story">첫 임무</button><button data-path="blade">자유 · 근접</button><button data-path="wind">자유 · 바람</button><button id="party" data-path="member">자유 · 단원</button></div>
+<strong id="current"></strong><p id="hint"></p>
+<div class="startrow"><button id="play" class="go">숲으로 출동 <small>Enter</small></button><button id="dress">캐릭터 선택 <small>C</small></button></div>
+<label class="seed">전장 시드 <input id="seed" type="text" inputmode="numeric" maxlength="9" aria-label="전장 시드"></label><button id="roll" title="다른 시드">↻</button>
+<footer id="controls">WASD · 방향키 이동　　 Space 회피　 E · R 기술　 K 지원　 J 궁극기　 Esc 정지</footer>
+</section>
+<div id="hud" hidden><div hidden id="oneHint"></div><div id="crystals"></div><div id="cutin" hidden><canvas id="cutArt" width="360" height="180"></canvas><div><strong id="cutName"></strong><span id="cutMove"></span></div></div><div id="peaceText">마을을 지켰습니다　·　Enter 후일담</div>
+<div class="health"><strong id="level"></strong><div class="meter"><div id="hp"></div></div><span id="life"></span></div>
+<div id="track" hidden><div id="task"></div><div id="foe" hidden><div id="foeName"></div><div id="bossBar"><div></div></div></div><div id="banner" hidden></div><div id="intel" hidden></div></div><div id="clock"></div>
+<div class="right"><span id="count"></span><button id="stop" aria-label="일시정지">Ⅱ</button></div>
+
+<div id="drill" hidden></div><div id="personal" hidden></div><div class="combatLine"><div id="skills"></div><div id="actions"><div id="evade"><em></em><canvas id="dashIcon" width="14" height="14"></canvas><span></span></div>
+<div id="support"><canvas width="16" height="16"></canvas><span></span></div>
+<div id="ultimate"><canvas width="16" height="16"></canvas><span></span><u></u></div></div></div>
+<div id="notice" hidden></div>
+<div class="growth"><div class="meter"><div id="xp"></div></div></div>
+</div>
+<section class="overlay" id="choose" hidden><div class="book">
+<div class="page"><h2>성장의 마도서</h2><canvas width="48" height="36" id="portrait"></canvas><strong id="rank"></strong><div id="stats"></div></div>
+<div class="page"><h3>강화를 하나 선택하세요</h3><div id="options"></div></div>
+</div><button id="consult">B　기술 도감</button><footer>← → 선택　　 Enter 결정　　 숫자 1 · 2 · 3</footer></section>
+<section class="overlay" id="pause" hidden><div class="panel">
+<h2>일시정지</h2>
+<div id="build"></div><div id="pauseKit"></div>
+<label>음량<input type="range" min="0" max="100" id="volume" value="72"></label><label>음악과 효과음<input type="checkbox" id="sound" checked></label>
+<label>지원·궁극기 컷신<input type="checkbox" id="cinema" checked></label>
+<label>전투 파티클<input type="checkbox" id="particles" checked></label><label>화면 흔들기<input type="checkbox" id="shake" checked></label>
+<label>최소 이펙트<input type="checkbox" id="minimal"></label><label>피해 숫자<input type="checkbox" id="numbers" checked></label>
+<button class="go" id="resume">계속하기 <small>Esc</small></button><button id="restart">같은 시드 재도전</button>　<button class="back">아지트로 귀환</button>
+</div></section>
+<section class="overlay" id="result" hidden>
+ <article class="receipt">
+  <canvas id="battleCard" width="1152" height="624" aria-label="전투 결과 카드"></canvas>
+  <div id="shareBar"><button id="copyCode">코드 복사</button><button id="copyResult">결과 복사</button><button id="downloadCard">PNG 저장</button>
+   <span id="copyStatus" role="status"></span><span id="awardLine"></span><span id="advice"></span></div>
+  <div id="routes"><button id="again">같은 시드로 재도전</button><button id="fresh">새로운 시드로 도전</button><button id="return">아지트로 돌아가기</button></div>
+  <button id="switchHero" hidden>캐릭터 변경　C</button>
+  <div id="copyBox" hidden><label for="copyFallback">직접 복사하세요　·　Ctrl + C</label><textarea id="copyFallback" readonly></textarea><button id="closeCopy">닫기　Esc</button></div>
+ </article>
+</section>
+<section id="closet" class="overlay" hidden>
+ <div class="wardrobe">
+  <div><h2>캐릭터 선택</h2><div id="gallery"></div><p>방향키로 이동　·　Enter로 선택　·　Esc로 취소</p></div>
+  <aside><canvas id="model" width="40" height="36"></canvas><div id="guide" hidden></div><canvas width="480" height="392" id="sample"></canvas>
+   <h3 id="who"></h3>
+   <p id="info"></p><div id="quick"></div>
+   <button class="go" id="wear">선택하기 <small>Enter</small></button>
+   <button id="guideBtn">기술 상세 보기　Tab</button>
+  </aside>
+ </div>
+ <button id="closeCloset">닫기　Esc</button>
+</section>
+<section id="after" hidden><article><b id="chapter"></b><p id="storyline"></p><span id="walkHint" hidden>WASD · 방향키 이동　 E 대화</span><button id="skip">건너뛰기　Esc</button><button id="next">다음　Enter</button></article></section><section id="ending" hidden><canvas width="112" height="82" id="starArt"></canvas><div id="endText"></div><p id="unlock"></p><button id="toReport">계속　Enter</button></section>
+ <button hidden id="retrySave">저장 실패 · 다시 저장</button></main><script src="forest.js"></script><script src="generation.js"></script><script src="contact12.js"></script><script src="sound12.js"></script><script src="game.js"></script><script src="draw.js"></script><script src="kits.js"></script><script src="members.js"></script><script src="actors.js"></script><script src="looks.js"></script><script src="arts.js"></script><script src="magic.js"></script><script src="village.js"></script><script src="mission.js"></script><script src="assist.js"></script><script src="observe.js"></script><script src="record.js"></script><script src="scenes.js"></script><script src="feedback.js"></script><script src="places.js"></script><script src="grimoire.js"></script><script src="room.js"></script><script src="lodge.js"></script><script src="ledger.js"></script><script src="practice.js"></script><script src="challenge.js"></script><script src="card.js"></script><script src="guide.js"></script><script src="journey.js"></script></body></html>
+

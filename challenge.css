@@ -1,0 +1,41 @@
+#spread .posts button:not(.primary):not(:hover) small{color:#69452f}
+#spread .challengeLinks{display:flex;gap:.5cqw;margin-top:1.2cqw}
+#spread .challengeLinks button{background:#374349;color:#ffefd2;padding:.76cqw .79cqw;font-size:1.28cqw}
+#spread .challengeLinks button:hover{background:#94392d}
+#spread .paper10{background:#ffedc8;border-left:.43cqw solid #bd804c;padding:2cqw;line-height:1.5;max-height:33cqw;overflow:auto}
+#spread .paper10 p{font-size:1.36cqw;margin:1.1cqw 0}
+#spread .paper10 b{color:#8d3a2d;font-size:1.35cqw}
+#challengeInput{color:#f6e3ba;background:#253339;font:bold 2.1cqw monospace;padding:1.2cqw 1.6cqw;display:block;width:100%;user-select:text;cursor:text}
+#challengeInput::placeholder{color:#c3b8a2}
+.codeMsg{font-size:1.32cqw;color:#842e24;margin:1.2cqw 0}
+.portraits{display:flex;gap:.5cqw;flex-wrap:wrap;max-height:17.6cqw;overflow:auto}
+#spread .portraits .entry{width:6.8cqw;height:8.3cqw;flex-direction:column;justify-content:center;font-size:1.12cqw;padding:0;background:#dbb578;gap:.25cqw}
+#spread .portraits .entry.active{border-left:0;background:#84372d}
+#spread .portraits .entry canvas{width:5cqw;height:5cqw}
+.metricList{display:grid;grid-template-columns:repeat(2,1fr 1fr);gap:.6cqw 1cqw;font-size:1.3cqw;padding-top:1.1cqw}
+.metricList span{color:#6d4934}
+.archive10{display:flex;flex:1;min-width:0}
+#spread .archive10 .entries{width:30cqw}
+#spread .archive10 .entry{height:6.2cqw;white-space:pre;line-height:1.5}
+#spread .archive10 .paper10{flex:1;height:100%;max-height:none;padding:1.8cqw 2.2cqw}
+.archive10 .metricList{margin-bottom:1.4cqw}
+.archive10 table{width:100%;font-size:1.24cqw;border-collapse:collapse;margin-top:1cqw;text-align:center}
+.archive10 th{background:#394347;color:#fceabc}
+.archive10 td,.archive10 th{padding:.54cqw .24cqw;border-bottom:.1cqw solid #bf914d}
+#result{background:#0e1721c9}
+#result article.receipt{width:76cqw;position:relative;margin:auto;color:#fff0cd;background:#17272e;box-shadow:0 .65cqw #0e151e}
+#battleCard{width:100%;height:auto}
+#shareBar{display:flex;align-items:center;gap:.5cqw;padding:.5cqw .7cqw;font-size:1.18cqw;min-height:4.1cqw}
+#shareBar button,#copyBox button{padding:.56cqw 1cqw;background:#32454a;font-size:1.27cqw}
+#shareBar #advice{margin:0 0 0 auto;font-size:1.18cqw;color:#bdcfc7}
+#shareBar #awardLine{margin:0;font-size:1.18cqw;color:#ffda85}
+#shareBar #copyStatus{color:#a4ecc6}
+#shareBar #copyStatus:not(:empty)~span,#awardLine:not(:empty)~#advice{display:none}
+#result #routes{margin:.1cqw 0 0;display:flex;gap:.35cqw;padding:0 .65cqw .65cqw;justify-content:stretch}
+#result #routes button,#result #switchHero{cursor:pointer;font-size:1.42cqw;font-weight:bold;padding:.7cqw 0;height:3.65cqw;margin:0;flex:1;border:0;background:#324349;color:#ffe7bf}
+#result #routes button.selected,#result #routes button:hover,#result #switchHero:hover{background:#a64432;color:#fff3d9}
+#result #routes:has(+ #switchHero:not([hidden])){margin-right:18.5cqw}
+#result #switchHero{position:absolute;right:.65cqw;bottom:.65cqw;width:18.1cqw}
+#result #copyBox{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:1.4cqw;background:#101d26ed}
+#copyFallback{width:59cqw;height:19cqw;background:#f7e2bb;color:#272033;font:700 1.4cqw/1.6 "Malgun Gothic",sans-serif;user-select:text;padding:1.1cqw;resize:none}
+#pause .panel label{margin-block:.36cqw}

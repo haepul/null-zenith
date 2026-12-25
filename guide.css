@@ -1,0 +1,11 @@
+#hud.storyHUD #banner{top:5cqw;font-size:1.55cqw;letter-spacing:.05cqw;padding:.35cqw 1cqw}
+#hud.storyHUD #banner.low{top:auto;bottom:10cqw}
+#oneHint,#crystals{position:absolute;background:#13222eea;color:#fff6d7;padding:.65cqw 1cqw;line-height:1.25;border-left:var(--px) solid #87efd1;font-size:1.45cqw;font-weight:700}
+#oneHint{left:50%;transform:translateX(-50%);top:5.45cqw;white-space:nowrap}
+#oneHint.danger{border-color:#ff8759;color:#ffe199}
+#crystals{bottom:1.875cqw;left:1.25cqw;color:#9dffef;font-size:1.28cqw}
+#hud .growth #xp.picked{background:#efffc6}
+#hud #ultimate.lit{outline:var(--px) solid #ffda72}
+#options small{line-height:1.42}
+#options em{font-size:1.19cqw}
+#options button.sel kbd{background:#8d352b;color:#fff4c7;padding:.16cqw .5cqw}

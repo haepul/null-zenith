@@ -1,0 +1,49 @@
+#lodge,#ledger{position:absolute;inset:0;font-size:1.55cqw;color:#fff1c5}
+#lodge .plaque,#objective,#near,#talk,#shortcuts,#drill{position:absolute;background:#201e29ee;box-shadow:0 .22cqw #171522;padding:.62cqw 1.22cqw}
+#lodge .plaque{top:1.25cqw;left:1.25cqw;border-left:.32cqw solid #ffca76}
+#objective{right:1.25cqw;top:1.25cqw;font-size:1.4cqw;color:#ffdb98}
+#near{transform:translate(-50%,-100%);background:#fff1ca;color:#492b2b;font-size:1.42cqw;white-space:nowrap}
+#near:after{content:'';position:absolute;left:48%;bottom:-1.3cqw;border:.7cqw solid transparent;border-top-color:#fff1ca}
+#talk,#drill{bottom:6.4cqw;left:50%;transform:translateX(-50%);width:max-content;color:#fff3cf}
+#drill{font-size:1.28cqw;bottom:6cqw}
+#shortcuts{height:4.5cqw;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-evenly;border-top:.24cqw solid #a76a49;font-size:1.36cqw}
+#shortcuts span{color:#b2c8c3}#shortcuts button{padding:.3cqw .65cqw}
+#ledger{display:grid;place-items:center;z-index:6;background:#100d1bbe}
+#ledger article{width:90cqw;height:48cqw;background:#eed5a1;color:#432e2a;box-shadow:0 0 0 .32cqw #b36e40,0 0 0 .8cqw #412832,0 1.4cqw #231721;display:flex;flex-direction:column;text-align:left}
+#ledger header,#ribbon{display:flex;align-items:center;gap:1.6cqw;height:5.7cqw;flex:none;padding:0 2cqw;background:#28363a;color:#ffedc0}
+#ledger header h2{font-size:2cqw;letter-spacing:.1cqw}
+#ledger header span,#ribbon span{font-size:1.28cqw;color:#bad1c8}
+#ledger header button,#ribbon span{margin-left:auto}
+#ledger button{padding:.62cqw 1.1cqw;font-size:1.4cqw}
+#ledger button:hover,#ledger button:focus-visible{background:#6c3534;color:#fff1c8}
+#ledger button:disabled{color:#776659;cursor:default;background:#d2bc95}
+#ledger .primary{background:#993d30;color:#fff3ca;box-shadow:inset 0 .23cqw #d77849}
+#ledger .primary:hover{background:#b04d39}
+#spread{flex:1;display:flex;min-height:0;background:repeating-linear-gradient(0deg,#edcf97 0 .1cqw,#f2dbab .1cqw 3cqw)}
+#spread h3{font-size:2.04cqw;color:#74372e;margin:0 0 1.3cqw;letter-spacing:0}
+#spread p,#spread .notes{word-break:keep-all;line-height:1.5;white-space:pre-line}
+#spread .empty9{margin:auto}
+#spread .entries{display:flex;flex-direction:column;width:23cqw;overflow-y:auto;background:#d7ae75;scrollbar-color:#845239 #e0be88}
+#spread .entry{flex-shrink:0;display:flex;align-items:center;gap:.65cqw;width:100%;height:5.28cqw;text-align:left;padding:.4cqw .8cqw;border-bottom:.13cqw solid #b48c5e;font-size:1.32cqw}
+#spread .entry.active{background:#7b352d;color:#fff0c1;border-left:.4cqw solid #ffbf50}
+#spread .entry canvas{width:4cqw;height:4cqw;flex:none}
+#spread .entry small{margin-left:auto}
+#spread .study{display:flex;flex-direction:column;align-items:center;justify-content:center;width:32cqw;background:#e7c58b;border-inline:.2cqw solid #b78650}
+.study canvas{width:28cqw;box-shadow:0 0 0 .24cqw #92623a}
+.study small{margin-top:1.4cqw;color:#754634;font-size:1.27cqw}
+#spread .notes{flex:1;padding:1.5cqw 2cqw;overflow-y:auto;font-size:1.36cqw}
+.notes b{color:#943d2a;font-size:1.25cqw}
+.notes div{margin:.18cqw 0 .96cqw}
+.boards{display:grid;grid-template-columns:1fr 1fr;width:100%;align-items:center;padding:1.8cqw 3cqw;gap:4cqw}
+.posts{display:grid;gap:1.6cqw}
+#spread .posts button{display:flex;flex-direction:column;align-items:flex-start;gap:.48cqw;padding:1.4cqw 2cqw;position:relative;background-color:#fbe8bf;box-shadow:0 .34cqw #8c5435;border-left:.52cqw solid #925033}
+#spread .posts button.primary{background:#8a372c}
+#spread .posts button:disabled{background:#d7be8f}
+#spread .posts button:hover:enabled{background:#2c5952}
+.posts strong{font-size:2cqw}.posts small{font-size:1.3cqw}
+.posts span{position:absolute;right:2cqw;font-size:3cqw}
+.report9{max-height:32cqw;overflow:auto}
+.report9 p{font-size:1.45cqw;margin:1.25cqw 0}
+#spread .seed9{width:13cqw;padding:.6cqw 1cqw;color:#fff5c6;background:#443039;user-select:text;cursor:text}
+#consult{position:absolute;top:1.2cqw;right:3cqw;background:#203030;padding:.55cqw 1cqw;color:#ffe7b3;font-size:1.4cqw}
+#switchHero{margin-bottom:.8cqw;color:#ffd486;font-size:1.38cqw}
