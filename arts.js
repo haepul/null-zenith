@@ -90,12 +90,21 @@ function choose(){
  $('rank').textContent='레벨 '+(p.level-1)+' → '+p.level;
  applyHero(chosen);
  $('options').replaceChildren();
- g.choices.forEach((k,i)=>pageOption(k,i));select(0)
+ g.choices.forEach((k,i)=>pageOption(k,i));select(0,false)
 }
-function select(i){
+function select(i,moveFocus=true){
  focusIndex=(i+g.choices.length)%g.choices.length;
- Array.from($('options').children).forEach((b,j)=>b.classList.toggle('sel',j===focusIndex))
+ const cards=$('options').children;
+ Array.from(cards).forEach((b,j)=>b.classList.toggle('sel',j===focusIndex));
+ if(moveFocus&&document.activeElement!==cards[focusIndex])cards[focusIndex].focus({preventScroll:true})
 }
+// Tab follows the browser's focus order, including the skill guide.
+$('options').addEventListener('focusin',e=>{
+ const i=Array.from($('options').children).indexOf(e.target);
+ if(i>=0)select(i,false)
+});
+$('consult').addEventListener('focus',()=>$('options').querySelector('.sel')?.classList.remove('sel'));
+$('consult').addEventListener('blur',()=>{if(mode==='choose')select(focusIndex,false)});
 function pick(i){
  const k=g.choices[i];if(mode!=='choose'||!k||!eligible(k))return;
  fieldStudy?.record('upgrade',{key:k,level:g.lv[k]+1});

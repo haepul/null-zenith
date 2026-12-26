@@ -122,6 +122,10 @@ window.addEventListener('keydown',e=>{
  if(mode==='home'&&k==='KeyC'&&document.activeElement!==$('seed')){openCloset();return}
  if(mode==='closet'){closetKey(k);return}
  if(mode==='choose'){
+  const focused=document.activeElement;
+  if((k==='Enter'||k==='Space')&&focused?.matches('#choose button')){
+   focused.click();return
+  }
   if(k==='Enter')pick(focusIndex);
   if(['ArrowUp','ArrowLeft','KeyW','KeyA'].includes(k))select(focusIndex-1);
   if(['ArrowDown','ArrowRight','KeyS','KeyD'].includes(k))select(focusIndex+1);
