@@ -98,7 +98,8 @@ window.addEventListener('keydown',e=>{
  if(k==='Tab'&&mode==='closet')e.preventDefault();
  if(e.ctrlKey||e.altKey||e.metaKey)return;
  if(mode==='result'&&!$('copyBox').hidden&&k!=='Escape'&&k!=='Enter')return;
- if(e.target.id==='challengeInput'&&!['Enter','Escape'].includes(k))return;
+ // Let the browser move the caret and edit seeds and challenge codes.
+ if(ledgerState&&e.target.tagName==='INPUT'&&!['Tab','Enter','Escape'].includes(k))return;
  if(k==='Space'||k.startsWith('Arrow')||k==='Enter')e.preventDefault();
  if(e.repeat||held.has(k))return;
  if(e.target.id==='volume'&&mode==='pause'&&k.startsWith('Arrow')){

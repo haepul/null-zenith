@@ -102,27 +102,32 @@ function lodgeKey(e){
  const k=e.code;
  if(ledgerState){
   if(k==='Escape'||k==='KeyB'&&ledgerState.kind==='skills'){closeLedger();return}
-  if(e.target.tagName==='INPUT'&&k!=='Enter')return;
-  const rows=[...$('spread').querySelectorAll('.entry:not(:disabled)')].sort((a,b)=>a.offsetTop-b.offsetTop);
-  const buttons=[...$('ledger').querySelectorAll('button:not(:disabled)')];
   if(k==='Tab'){
-   e.preventDefault();const j=buttons.indexOf(document.activeElement);
-   buttons[(j+(e.shiftKey?-1:1)+buttons.length)%buttons.length]?.focus();return
+   e.preventDefault();
+   const controls=[...$('ledger').querySelectorAll('button:enabled,input:enabled')].filter(el=>el.getClientRects().length);
+   const j=controls.indexOf(document.activeElement);
+   const next=j<0?(e.shiftKey?controls.length-1:0):(j+(e.shiftKey?-1:1)+controls.length)%controls.length;
+   controls[next]?.focus();return
   }
+  const rows=[...$('spread').querySelectorAll('.entry:not(:disabled)')].sort((a,b)=>a.offsetTop-b.offsetTop);
   const n={KeyS:1,KeyW:-1,ArrowUp:-1,ArrowDown:1,ArrowRight:1,ArrowLeft:-1}[k];
   if(n&&rows.length){
    const j=rows.findIndex(el=>el.classList.contains('active'));
-   rows[(j+n+rows.length)%rows.length].click();return
+   const row=rows[(j+n+rows.length)%rows.length];
+   row.focus();row.click();return
   }
   if(['Enter','Space'].includes(k)){
    const b=document.activeElement;
-   if(buttons.includes(b)&&!b.classList.contains('entry'))b.click();
+   if(b?.matches('#ledger button:enabled:not(.entry.active)'))b.click();
    else $('ledger').querySelector('.primary:not(:disabled)')?.click()
   }
   return
  }
  if(k==='Escape'){if(!$('talk').hidden)$('talk').hidden=true;else show('titleScreen');return}
  if(k==='KeyE'){interact();return}
+ if((k==='Enter'||k==='Space')&&document.activeElement?.matches('#lodge button:enabled')){
+  document.activeElement.click();return
+ }
  const page={KeyM:'board',KeyC:'people',KeyB:'skills',KeyT:'practice',Enter:'board'}[k];
  if(page)openLedger(page);else held.add(k)
 }
