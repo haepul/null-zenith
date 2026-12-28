@@ -16,6 +16,15 @@ function tip(key,text,seconds,force=false){
 }
 function guideTick(){
  const p=g.p,h=g.guidance;
+ // A dash outlasts its invulnerability. Resolve after all hazards for this tick.
+ if(g.evade){
+  if(!canEvade())g.evade=null;
+  else if(g.evade.pending&&p.dash<=0)confirmEvade()
+ }
+ if(p.hurt>0&&g.evadeAt>=0){
+  if(h.key==='clear')h.until=0;
+  g.evadeAt=-5
+ }
  if(g.training)return;
  if(g.ticks===10800&&!g.map.town)fieldStudy?.record('forest90',{kills:g.kills,damage:g.loss,dodges:g.dodges});
  if(g.map.town||g.area==='road')return;
@@ -65,11 +74,11 @@ function checkEvade(e){
  if(!canEvade()||e.hp<=0||e.state==='warn'||e.state==='rest')return;
  const p=g.p,r=p.r+e.r;
  if(dist(p,e)<r&&g.ticks-g.evade.t<=14&&p.inv>0||
-   e.state==='charge'&&g.evade.threats.includes(e)&&dist(g.evade,e)<r&&dist(p,e)>=r)confirmEvade()
+   e.state==='charge'&&g.evade.threats.includes(e)&&dist(g.evade,e)<r&&dist(p,e)>=r)g.evade.pending=true
 }
 function checkIceEvade(hit){
  if(!canEvade())return;
- if(hit?g.p.inv>0&&g.ticks-g.evade.t<=14:g.targets.some(o=>g.evade.ice.includes(o)&&dist(g.evade,o)<o.r+2))confirmEvade()
+ if(hit?g.p.inv>0&&g.ticks-g.evade.t<=14:g.targets.some(o=>g.evade.ice.includes(o)&&dist(g.evade,o)<o.r+2))g.evade.pending=true
 }
 function leaveTrail(p){
  if(!p.moving||g.map.town||g.training||minimal())return;
