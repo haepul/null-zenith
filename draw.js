@@ -179,9 +179,10 @@ function forest(c,map,x,y,t,p){
   if(o.x<x||o.x>x+320||o.y<y||o.y>y+180||o.y<77)continue;
   const d=Math.sin(t*2.8+o.x*.035+o.y*.02);
   const press=p?clamp(1-dist(o,p)/16,0,1):0;
-  line(c,o.x-x,o.y-y,o.x-x+d*2+press*3,o.y-y-4+press*3,'#b8ce57')
+  line(c,o.x-x,o.y-y,o.x-x+d*2+press*3,o.y-y-4+press*3,map.moonlit?'#58a58c':'#b8ce57')
  }
- if(!map.town)for(let i=0;i<5;i++){
+ if(map.moonlit)nocturne.air(c,x,y,t);
+ else if(!map.town)for(let i=0;i<5;i++){
   let a=i*104-106+Math.sin(t*.35+i)*8;
   if(i===1||i===3)for(let j=0;j<116;j++)box(c,a+j*.52,j,9+i*4,1,'#ffe79510')
  }
@@ -227,8 +228,10 @@ function forest(c,map,x,y,t,p){
    if(o.burn>0)box(c,o.x-2,o.y-21,4,4,'#ff7226')
   }
   else{
-   if(o.t==='tree'&&[main,...mobs].some(e=>Math.abs(e.x-o.x)<41&&e.y<=o.y&&o.y-e.y<90))c.globalAlpha=.29;
-   obstacle(c,o);c.globalAlpha=1
+   const tall=o.t==='tree',post=o.lit;
+   if((tall||post)&&[main,...mobs].some(e=>Math.abs(e.x-o.x)<(tall?41:22)&&e.y<=o.y&&o.y-e.y<(tall?90:59)))c.globalAlpha=.29;
+   if(map.moonlit)nocturne.prop(c,o);else obstacle(c,o);
+   c.globalAlpha=1
   }
  }
  if(p){

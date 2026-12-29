@@ -52,6 +52,7 @@ function plant(c,x,y){
 }
 function candle(c,x,y,t){
  box(c,x-2,y,5,2,ink9);box(c,x-1,y-5,3,5,'#efba71');
+ nocturne.glow(c,x,y-8,15+Math.round(Math.sin(t*5)),'#ffa33285');
  oval(c,x,y-8,6,7,'#ffc4501c');oval(c,x,y-7,1,2,'#ffa735');box(c,x,y-9-Math.round(Math.sin(t*9)),1,4,'#fff8ac')
 }
 function makeRoom(){
@@ -79,15 +80,31 @@ function makeRoom(){
    box(c,x+1,31+j*12,33,1,ochre)
   }
  }
- // High mullioned window, distant hills and a patched wall.
- timber(c,139,5,58,49);box(c,143,11,50,38,'#93cddd');
- for(let i=0;i<50;i++){
-  const y=37+Math.round(Math.sin(i*.2)*4);
-  box(c,143+i,y,1,51-y,'#6da38d');box(c,143+i,y+5,1,46-y,'#50856a')
+ // A lancet window with a tracery rose and panels of blue glass.
+ timber(c,139,5,58,49);box(c,143,10,50,40,'#16112a');
+ for(let x=146;x<191;x++){
+  const height=36-Math.floor(Math.pow(Math.abs(x-168)/22,1.6)*16);
+  for(let j=0;j<height;j++){
+   const k=['#71c6c3','#3296aa','#366b9b','#304884','#423975'][Math.floor(j/8)];
+   box(c,x,49-j,1,1,k)
+  }
  }
- for(let i=0;i<4;i++)oval(c,152+i*5,24-i%2*2,5,2,'#ffefd0');
- for(let x of [145,157,168,179,191]){box(c,x,11,2,40,wood);box(c,x,12,1,37,ochre)}
- for(let y of [17,32,47])box(c,144,y,49,2,wood);
+ for(let j=0;j<7;j++){
+  for(const x of [150,159,168,177,186]){
+   const y=45-j*6;
+   if(y<16+Math.abs(x-168)*.7)continue;
+   line(c,x-4,y,x,y-6,'#25325a');line(c,x,y-6,x+4,y,'#25325a');
+   box(c,x-1,y-4,2,2,j%2?'#82d9d2':'#af96dc')
+  }
+ }
+ for(const x of [145,154,163,172,181,190]){
+  const y=15+Math.abs(x-168)*.57;
+  box(c,x,y,2,50-y,'#211627');box(c,x,y,1,49-y,'#bd865b')
+ }
+ nocturne.glow(c,168,31,36,'#509afe57');
+ oval(c,168,27,12,12,'#1c1934');oval(c,168,27,10,10,'#365b96');
+ nocturne.seal(c,168,27,11,11,'#cda369','#ffdf99');nocturne.star(c,168,27,4,'#fff6c0');
+ nocturne.glow(c,168,27,15,'#a4fbff77');
  timber(c,138,50,60,5);
  for(let i=0;i<3;i++)line(c,6,23+i*5,22,29+i*5,'#ab683d',3);
  for(const [x,y] of [[7,24],[20,29],[9,35],[18,39]])box(c,x,y,1,1,'#372533');
@@ -114,7 +131,7 @@ function makeRoom(){
  for(let y=66;y<161;y++)box(c,11,y,Math.floor((y-48)*.075),1,'#321e2b5a');
  // Directional light across worn boards.
  for(let y=53;y<155;y++)for(let i=0;i<3;i++){
-  box(c,144+(y-53)*.53+i*16,y,13,1,'rgba(255,221,128,'+(.21*(155-y)/102)+')')
+  box(c,144+(y-53)*.53+i*16,y,13,1,'rgba(122,191,255,'+(.33*(155-y)/102)+')')
  }
  plant(c,15,96);plant(c,302,82);plant(c,80,166);plant(c,309,163);
  timber(c,252,140,37,9);line(c,254,145,278,133,ink9,3);line(c,255,145,278,133,'#e2ad63',1);
@@ -123,6 +140,11 @@ function makeRoom(){
  timber(c,270,97,29,5);
  for(let j=0;j<3;j++){oval(c,284,96,10-j*3,10-j*3,['#3d2027','#ead19a','#9e3030'][j])}
  box(c,283,95,3,3,'#ffe9ae');
+ box(c,0,0,320,180,'#0b082879');
+ nocturne.glow(c,168,28,60,'#6ca8ff5c');
+ nocturne.glow(c,164,105,107,'#ff763c38',.57);
+ for(const x of [19,244,297])nocturne.glow(c,x,38,44,'#ff923e83');
+ for(const x of [23,231])nocturne.glow(c,x,124,59,'#ff873867');
  return c.canvas
 }
 const baseRoom=makeRoom();
@@ -140,11 +162,15 @@ function roomActor(c,id,x,y,face,step,pose,flip=false){
 }
 function drawRoom(c,t,h,items){
  c.drawImage(baseRoom,0,0);
+ if(!minimal())for(let i=0;i<14;i++){
+  const v=(i*17+t*4)%72;
+  box(c,144+i*13%49+v*.52+Math.sin(t+i)*3,53+v,1,1,i%3?'#ffe89c91':'#c9f6ff')
+ }
  for(let s of [-1,1]){
   for(let j=0;j<43;j++){
    let w=6+Math.floor(Math.abs(32-j)*.25)+Math.round(Math.sin(t*2+j*.23));
    const x=s===-1?137:199-w;
-   box(c,x,10+j,w,1,'#163039');box(c,x+1,10+j,w-2,1,'#216064');box(c,x+3,10+j,2,1,'#408477');
+   box(c,x,10+j,w,1,'#24142f');box(c,x+1,10+j,w-2,1,'#651e38');box(c,x+3,10+j,2,1,'#ac3447');
    if(j===31||j===32)box(c,x,10+j,w,1,ochre)
   }
  }

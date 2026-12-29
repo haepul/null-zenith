@@ -86,14 +86,29 @@ function sweep(c,s){
  }
  const count=Math.ceil(s.reach*s.span);
  // Taper toward the ends instead of painting a uniformly thick ring.
+ const flare=s.contact&&isSwordsman()&&!minimal();
  const bold=heavy?7:4;
+ if(flare){
+  // Keep the outer arc at the real contact radius. Broken trails fade inwards.
+  const intensity=1-fade,core=heavy?'#ffbc53':'#ff395e';
+  for(let j=0;j<3;j++){
+   const a=s.a-s.span*(.46-j*.075),r=s.reach-6-j*3;
+   track(c,x,y,r,core+(j===0?'c2':'71'),a,s.span*intensity*(.7-j*.16))
+  }
+  for(let j=0;j<7;j++){
+   const a=s.a+(j/7-.41)*s.span,d=s.reach-5-(j%3)*3;
+   const u=x+Math.cos(a)*d,v=y+Math.sin(a)*d;
+   line(c,u,v,u+Math.sin(a)*intensity*6,v-Math.cos(a)*intensity*6,'#160e2b',2);
+   box(c,u,v,1,1,core)
+  }
+ }
  for(let i=0;i<=count;i++){
   const u=i/count,a=s.a+(u-.5)*s.span;
   const w=s.contact?1+Math.floor(bold*Math.sin(u*Math.PI)*(1-.76*fade)):1;
   if(!s.contact&&(u<.2||u>.79))continue;
   for(let j=0;j<w;j++){
    const r=s.reach-j;
-   const k=!s.contact?'#e5ece996':j===0?'#262339':j===1?heavy?'#ffd768':'#fff8d4':j===2?heavy?'#fff6bf':roster[chosen][2]:heavy?'#ee692e':'#7b3856';
+   const k=!s.contact?'#e5ece996':j===0?'#171225':j===1?heavy?'#ffd768':'#fff8ed':j===2?heavy?'#fff6bf':flare?'#ff4964':roster[chosen][2]:flare?'#160f26':heavy?'#ee692e':'#7b3856';
    box(c,x+Math.cos(a)*r,y+Math.sin(a)*r,1,1,k)
   }
   if(heavy&&u>.16&&u<.9)box(c,x+Math.cos(a)*(s.reach-10),y+Math.sin(a)*(s.reach-10),1,1,'#ffba49')

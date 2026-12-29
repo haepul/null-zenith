@@ -6,13 +6,11 @@ function openRoad(map,seed){
   const width=25+Math.sin(y/17)*3;
   for(let x=384-width+r()*4;x<384+width;x+=8){
    if(y>178&&r()<(y-178)/92)continue;
-   box(c,x,y,7,3,r()>.5?'#a49575':'#baa782');box(c,x+1,y,5,1,'#d2c69d')
+   box(c,x,y,7,3,r()>.5?'#555570':'#676680');box(c,x+1,y,5,1,'#8987a3')
   }
  }
  for(const x of [345,423]){
-  map.obs.push({x,y:115,t:'wall',r:16});
-  box(c,x-2,79,5,26,'#433336');box(c,x-1,79,2,26,'#9b6947');
-  box(c,x-4,77,9,10,'#433231');box(c,x-3,78,7,7,'#ffad39');box(c,x-2,78,4,6,'#fff9a6')
+  map.obs.push({x,y:115,t:'wall',r:16,lit:true});
  }
 }
 function shard(c,x,y,h,tint){
@@ -163,17 +161,17 @@ function makeVillage(seed){
  for(let y=219;y<444;y+=2)for(let x=180;x<590;x+=2){
   const d=Math.hypot((x-384)*.59,y-279)+Math.sin(y*.2+x*.1)*3;
   const path=d<72||Math.abs(x-384)<34+5*Math.sin(y*.1);
-  box(c,x,y,2,2,path?'#807a77':r()<.45?'#446559':'#517264')
+  box(c,x,y,2,2,path?'#484864':r()<.45?'#23505a':'#265364')
  }
  for(let y=219;y<445;y+=5)for(let x=175;x<588;){
   const w=5+Math.floor(r()*8),d=Math.hypot((x-384)*.59,y-279);
   if(d<70+r()*7||Math.abs(x-384)<30+r()*8){
-   const tint=['#918880','#a49a8d','#998e82','#928882','#877f7e'][r()*5|0];
+   const tint=['#606484','#77768f','#6c6888','#706e8c','#535d7b'][r()*5|0];
    const j=Math.round(Math.sin(x*.056+y*.055)+Math.sin(x*.021)*1.6);
    box(c,x,y+j,w-1,4,tint);box(c,x+1,y+j,w-3,1,'#ead5ae4a');
    if((x*y)%11<2)box(c,x,y+j,1,1,'#776f6b');
    if(r()<.17)box(c,x+2,y+2,2,1,'#665961')
-  }else if(r()<.67)line(c,x,y,x+2,y-3,'#829068');
+  }else if(r()<.67)line(c,x,y,x+2,y-3,'#599390');
   x+=w
  }
  for(let i=0;i<930;i++)box(c,213+r()*345,221+r()*180,1+r()*3,1,r()>.5?'#ffffff18':'#22203723');
@@ -218,6 +216,13 @@ function makeVillage(seed){
   oval(c,a+1,254,5,2,'#29273a4a');box(c,a,227,3,28,dark);box(c,a-3,231,9,10,dark);box(c,a-2,232,7,7,'#fba549');box(c,a,233,3,6,'#fff4aa')
  }
  villageDetails(c,seed);
+ // Frosted square, with warm light from the houses and gate lanterns.
+ box(c,180,175,420,272,'#10103948');
+ for(const [u,v] of [[278,236],[311,219],[478,216],[238,331],[533,328]]){
+  nocturne.glow(c,u,v,25,'#ff973761')
+ }
+ for(const u of [307,461])nocturne.glow(c,u,235,20,'#ffad477c');
+ nocturne.glow(c,384,272,90,'#9ccaff2e',.63);
  return {town:true,base:c.canvas,obs:[],grass:[],
   solids:[[260,236,37,14],[310,248,8,5],[511,244,25,15],[294,281,12,6],[483,300,17,10],[252,334,28,14],[518,334,32,18]]}
 }

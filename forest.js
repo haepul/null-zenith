@@ -37,7 +37,7 @@ function tree(r){
   box(c,x+7+Math.sin(j*.3),40+j,2,1,'#472f2c')
  }
  line(c,36,63,17,43,'#432e29',5);line(c,36,62,17,43,'#905934',2);
- const pal=r()<.5?['#112f31','#174439','#215842','#337843','#559641','#89b649','#b9d558']:['#113138','#144139','#1c5945','#2b7248','#438e47','#699e48','#aaca57'];
+ const pal=r()<.5?['#101631','#162743','#203954','#23556c','#327991','#78adb1','#bbe3d1']:['#0e1836','#162438','#1e3d5c','#285778','#3f7394','#76a1b8','#adc5db'];
  for(const [x,y,w,z] of [[37,40,26,0],[19,41,16,0],[54,42,16,0],[39,49,16,0],[51,26,18,1],[24,27,19,1],[36,31,16,1],[33,16,16,2]]){
   oval(c,x,y,w,12,pal[z]);
   for(let i=0;i<72;i++){
@@ -70,43 +70,26 @@ function obstacle(c,o){
 }
 function valley(c,r){
  // A haze-softened northern edge, inaccessible above the ridge.
- for(let j=0;j<75;j++)box(c,0,j,W,1,['#84bfba','#a9d4bd','#d6e4b9','#f1e7b1'][Math.floor(j/20)]);
- for(let i=0;i<44;i++)oval(c,r()*W,9+r()*23,8+r()*24,1,'#fff4cc99');
+ for(let j=0;j<75;j++)box(c,0,j,W,1,['#283464','#525390','#9180ad','#c28d9a'][Math.floor(j/20)]);
+ for(let i=0;i<44;i++)oval(c,r()*W,9+r()*23,8+r()*24,1,'#fbbda754');
  for(let j=0;j<3;j++)for(let i=0;i<W;i++){
   let h=23+8*j+Math.sin(i*.044+j)*6+Math.sin(i*.1)*2+r()*2;
-  box(c,i,h,1,73-h,['#93b7a7','#72a396','#52867c'][j])
+  box(c,i,h,1,73-h,['#555580','#414575','#31365c'][j])
  }
  for(let i=0;i<52;i++){
   let x=Math.floor(r()*W),y=44+Math.floor(r()*15);
-  if(i===51){x=429;y=31;box(c,x-4,y,9,27,'#eee0ae');box(c,x+1,y,4,27,'#aa9574')}
-  box(c,x-6,y,13,9,'#e0d09b');box(c,x+2,y,5,9,'#b09870');box(c,x-3,y+3,2,4,'#615858');
+  if(i===51){x=429;y=31;box(c,x-4,y,9,27,'#8b7591');box(c,x+1,y,4,27,'#514965')}
+  box(c,x-6,y,13,9,'#605b81');box(c,x+2,y,5,9,'#403965');box(c,x-3,y+3,2,4,'#ffc56c');
   let h=i===51?17:6;
-  for(let j=0;j<h;j++)box(c,x-8+j*8/h,y-j,17-j*16/h,1,'#9d5743')
+  for(let j=0;j<h;j++)box(c,x-8+j*8/h,y-j,17-j*16/h,1,'#2b2144')
  }
- for(let i=0;i<270;i++)oval(c,r()*W,64+r()*12,5,3+r()*6|0,'#2c6255');
- for(let j=0;j<18;j++)box(c,0,37+j*2,W,2,'rgba(230,242,207,'+(0.14+j*.022)+')')
+ for(let i=0;i<270;i++)oval(c,r()*W,64+r()*12,5,3+r()*6|0,'#112e41');
+ for(let j=0;j<18;j++)box(c,0,37+j*2,W,2,'rgba(103,130,195,'+(0.14+j*.022)+')')
 }
 function terrain(seed,world=rng(seed^streamTags.worldRng)){
- const r=rng(seed),c=surface(W,H),trees=Array.from({length:6},()=>tree(r)),obs=[],grass=[];
+ const r=rng(seed),c=surface(W,H),trees=Array.from({length:6},()=>nocturne.pine(r)),obs=[],grass=[];
  const curve=y=>W/2+Math.sin(y*.024)*38+Math.cos(y*.054)*7;
- for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2){
-  const lane=Math.min(Math.abs(x-curve(y))*.74,Math.abs(y-270-23*Math.sin(x*.022)),Math.abs(y-440+40*Math.cos(x*.018))*1.4);
-  let n=Math.sin(x*.055+y*.03)+Math.sin(y*.089-x*.049)+Math.cos(x*.113)+Math.sin(y*.15)+r()*.85;
-  let f=lane+n*2+r()*4;
-  let k=f<15?(n<0?'#c29859':'#cfaa68'):f<19?'#b99452':f<23?'#a6a24b':['#457b41','#548a42','#639441','#73a245','#81ab48'][clamp(Math.floor(2+n*.7),0,4)];
-  box(c,x,y,2,2,k);
-  if(r()<.12)box(c,x,y,1+3*r(),1,r()<.5?'#ffed991f':'#4034271b');
-  if(f>20&&r()<.035){
-   for(let j=0;j<3;j++)box(c,x+j*2,y-r()*2,1,1+r()*3,r()<.5?'#386a39':'#a9c94f');
-   if(r()<.06){box(c,x+1,y-2,2,2,r()<.6?'#fff8c2':'#ffd146');box(c,x-2,y,1,1,'#ffefcf')}
-   if(r()<.36)grass.push({x,y})
-  }
-  if(f<15&&r()<.019){box(c,x,y,3,2,'#9c7448');box(c,x,y,2,1,'#f6d485')}
- }
- for(let j=0;j<52;j++){
-  let y=78+j*9,x=curve(y)+(j%2?5:-4);
-  box(c,x,y,2,3,'#88603f');box(c,x+3,y-1,2,3,'#92633e');box(c,x+1,y+4,1,1,'#966746')
- }
+ nocturne.paving(c,r,curve,grass);
  valley(c,r);
  function put(x,y,t){
   x=Math.round(x);y=Math.round(y);
@@ -121,6 +104,6 @@ function terrain(seed,world=rng(seed^streamTags.worldRng)){
  }
  for(let x=0;x<W+24;x+=24)put(x,H+22+world()*16,'tree');
  for(let y=83;y<H;y+=25){put(2,y,'tree');put(W-3,y,'tree')}
- dressTrail(c,obs,seed);
- return {base:c.canvas,obs,grass}
+ nocturne.verge(c,obs,seed);
+ return {base:c.canvas,obs,grass,moonlit:true}
 }
