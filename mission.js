@@ -1,14 +1,14 @@
 'use strict';
 // Story facts, progression gates and the playable encounter are separate.
 const chapters=[
- {no:6,volume:1,party:['아스타','노엘','마그나'],unlock:'fire',event:'멧돼지 사냥 뒤 안개에 잠긴 소시 마을로 향한다.'},
- {no:7,volume:1,party:['아스타','노엘','마그나'],unlock:'water',event:'도움을 청하는 아이의 목소리에 노엘의 첫 방어 마법이 피어난다.'},
- {no:8,volume:2,party:['아스타','노엘','마그나'],event:'세 사람은 물의 방어와 화염, 반마법을 잇는 반격으로 승기를 잡는다.'},
- {no:9,volume:2,party:['아스타','노엘','마그나'],event:'마을을 지키고 촌장의 유품을 맡는다.',pages:[
+ {no:6,volume:1,party:['아스타','노엘','마그나'],unlock:'fire',event:'멧돼지 사냥을 마친 세 사람은 촌장에게 보고하러 간다. 마을 입구를 막은 마법의 안개는 아스타의 검으로 갈라낸다.'},
+ {no:7,volume:1,party:['아스타','노엘','마그나'],unlock:'water',event:'광장에서는 히스 그라이스 일행이 얼음 마법으로 주민들을 위협한다. 아이가 도움을 청하는 순간, 물을 제어하지 못하던 노엘이 방어 마법 해룡의 둥지를 펼친다.'},
+ {no:8,volume:2,party:['아스타','노엘','마그나'],event:'노엘이 주민들을 감싸는 동안 마그나의 마력은 바닥을 보인다. 남은 불꽃과 아스타의 검을 잇는 반격이 얼음 마도사의 허를 찌른다.'},
+ {no:9,volume:2,party:['아스타','노엘','마그나'],event:'마을을 지킨 아스타는 촌장이 남긴 돌을 받는다. 닉도 마을을 지킬 마법기사가 되기로 마음먹는다.',pages:[
  ['얼음이 녹은 자리','마그나가 얼음 술사와 일행을 묶었지만 한 명은 물 마법으로 달아났다. 아스타의 옷자락에서 튀어나온 검은 새는 돌 하나를 물고 돌아왔다.'],
  ['촌장의 유품','촌장이 아끼던 돌이었다. 마을 사람들은 자신들을 지켜 준 아스타에게 그 돌을 맡겼다.'],
  ['남은 의문','심문을 시작하기도 전에 붙잡힌 이들은 얼음 속에서 목숨을 잃었다. 도망친 마법사가 실패를 보고하자, 수수께끼의 인물은 주인의 부활을 예고했다.'],
- ['다시 걷는 길','노엘이 뒤따라간 곳에는 촌장의 손자 닉과 아스타가 있었다. 닉은 언젠가 마법기사가 되어 마을을 지키겠다는 꿈을 품었다.']
+ ['닉의 약속','노엘이 뒤따라간 곳에는 촌장의 손자 닉과 아스타가 있었다. 닉은 언젠가 마법기사가 되어 마을을 지키겠다는 꿈을 품었다.']
  ]}
 ];
 const sanctuary={x:342,y:277,r:23},gate={x:384,y:80},saveKey='null-zenith.soshi.v1';
@@ -25,16 +25,19 @@ function enterTown(){
  Object.assign(g.p,{x:384,y:373,attack:null,dash:0});
  for(const k of ['drops','dust','echoes','labels','trails','waves'])g[k]=[];
  g.fire=null;g.ult=null;g.camera=null;
- setArea('approach');announce('소시 마을',2);tone('water')
+ setArea('approach');announce('소시 마을　·　광장으로',2);tone('water')
 }
 function faceMage(){
  const e={boss:true,x:425,y:259,r:10,t:2,hp:14900,max:14900,phase:1,state:'rest',timer:1.25,
   kx:0,ky:0,tilt:0,flash:0,burn:0,stunTicks:0,exposed:0,turn:0};
  if(g.siege)e.hp=e.max=3300;
- sight('서리의 파수꾼');g.chapter=8;g.boss=e;g.enemies=[e];g.phases.push({phase:1,time:g.time});setArea('boss');
+ sight(g.story?'얼음 마도사':'서리의 파수꾼');g.chapter=8;g.boss=e;g.enemies=[e];g.phases.push({phase:1,time:g.time});setArea('boss');
  g.battleStart=g.time;g.preHits=g.p.hits;g.preUses=g.uses;g.preCasts=g.casts;
 }
 function missionTick(dt){
+ if(g.area==='road'&&g.story&&g.mistCut===undefined&&dist(g.p,gate)<=52){
+  g.mistCut=g.time;announce('반마법으로 안개를 갈랐다',1);tone('air')
+ }
  if(g.area==='road'&&g.flee.length){
   for(const e of g.flee){e.x+=Math.cos(e.a)*dt*85;e.y+=Math.sin(e.a)*dt*85;e.walk+=dt*15}
   if(g.time-g.enter>1)g.flee=[]
@@ -42,7 +45,7 @@ function missionTick(dt){
  if(g.area==='forest'&&g.kills>=HUNT){
   finishForest();g.hunted=true;setArea('road');
   g.flee=g.enemies.filter(e=>e.hp>0).map(e=>({...e,a:bearing(g.p,e)}));g.enemies=[];g.p.attack=null;g.echoes=[];
-  announce('북쪽 길이 열렸습니다');tone('ready');
+  announce('사냥 완료　·　북쪽 소시 마을의 촌장에게 보고',2.2);tone('ready');
   for(const d of g.drops)d.pull=true
  }else if(g.area==='road'&&Math.abs(g.p.x-gate.x)<21&&g.p.y<90&&g.time-g.enter>1&&!g.drops.length)enterTown();
  else if(g.area==='approach'&&g.p.y<=313)startDefence();
@@ -110,7 +113,7 @@ function discharge(e){
  }
  if(g.targets.some(o=>o.threat)&&g.dome>0)fieldStudy?.record('defence');
  checkIceEvade(hit);
- if(hit&&g.p.inv<=0)takeHit(e.pillar?7:e.phase===3?12:9,e.pillar?'얼음 기둥':'파수꾼의 얼음 마법');
+ if(hit&&g.p.inv<=0)takeHit(e.pillar?7:e.phase===3?12:9,e.pillar?'얼음 기둥':g.story?'얼음 마법':'파수꾼의 얼음 마법');
  g.targets=[];e.state='rest';e.timer=[0,1.45,1.27,1.52][e.phase];
  tone('smash')
 }
@@ -164,7 +167,7 @@ function missionUI(){
  const label=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text};
  $('foe').hidden=!battle;
  if(battle){
-  label('foeName','서리의 파수꾼　'+e.phase+'단계　'+Math.ceil(e.hp/e.max*100)+'%');
+  label('foeName',(g.story?'얼음 마도사　':'서리의 파수꾼　')+e.phase+'단계　'+Math.ceil(e.hp/e.max*100)+'%');
   $('bossBar').firstChild.style.transform='scaleX('+e.hp/e.max+')'
  }
  label('task',g.area==='forest'?'멧돼지 사냥　'+g.kills+' / '+HUNT:g.area==='road'?'소시 마을로　↑':'주민 보호　'+g.safe+' / 100');
@@ -172,11 +175,11 @@ function missionUI(){
  $('banner').hidden=g.until<=g.time||g.notice>0;label('banner',g.announcement);
  const danger=g.targets.some(o=>o.threat);
  let msg='';
- if(g.area==='road')msg='북쪽 돌길로 이동　·　'+Math.round(dist(g.p,gate)/16)+'칸';
- if(g.area==='approach')msg='광장으로 이동해 주민을 지키세요';
+ if(g.area==='road')msg=(g.mistCut===undefined?'마법의 안개를 뚫고 북쪽으로':'열린 길로 이동')+'　·　'+Math.round(dist(g.p,gate)/16)+'칸';
+ if(g.area==='approach')msg='아이가 도움을 청합니다　·　광장으로 이동';
  
  if(battle||g.area==='defend'){
-  if(g.dome>0)msg='물의 보호막　'+g.dome.toFixed(1)+'초';
+  if(g.dome>0)msg=(g.story?'해룡의 둥지　':'물의 보호막　')+g.dome.toFixed(1)+'초';
   else if(danger)msg='주민 위험　·　'+(g.cool.water>0?'강타 적중 시 보호막 대기 −1.5초':(g.support==='fire'?'Q 교대 → ':'')+'K 물의 보호막');
   else if(g.combo>0||e.exposed>0)msg='방어 약화　·　반격 피해 +55%';
   else if(g.area==='defend')msg='얼음 기둥 파괴　'+g.broken+' / 6';

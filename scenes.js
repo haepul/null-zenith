@@ -153,6 +153,7 @@ function paintScene(t){
  }
  if(mode==='after'){
   const ids=stories[book.which][book.row][2];
+  if(book.which==='return')c.drawImage(g.map.base,-224,-186);
   if(book.which==='kikka'){
    for(const x of [0,94,239]){
     for(let j=0;j<11;j++){

@@ -10,7 +10,7 @@ function memberCard(id){
   basicAttack:attacks[id]||(id===12?'화염탄 · 반경 15에 65% 폭발 피해':k.basic.note),passiveSkill:id===2?'방어 성공 후 2.5초간 피해 +45%':k.passives.at(-1).note,
   ultimateSkill:id===0?'주변 광역 강타':id===1?'집중과 확산 · 연속 타격':id===2?'물 마법 연속 사격':id===12?'화염 연결 · 10초간 지속 피해':id===13?'실의 수호':k.ult.name,
   awakening:profile.combinations.includes(awake)?awake:'미발견',key,focus,
-  storyAvailability:[0,2,12].includes(id)?id===0?'첫 임무 · 조작':'첫 임무 · 지원':'자유 도전',
+  storyAvailability:id===0?'첫 임무 · 조작':id===2?'첫 임무 · 주민 보호':id===12?'첫 임무 · 화염 지원':'자유 도전',
   unlocked:canUse(id),playCount:log.plays||0,clearCount:log.clears||0,bestRecord:profile.challengeRecords.characters[id]?.best||log.best}
 }
 function library(){
@@ -30,7 +30,7 @@ function library(){
  }
  return out
 }
-const headings={join:'도전 코드',recent:'최근 도전 기록',best:'개인 최고 기록',board:'임무 게시판',people:'단원 기록장',skills:'기술 도감',practice:'훈련장',zone:'자유 도전',pick:'단원 선택',seed:'출동 준비'};
+const headings={chronicle:'원작 연표',relations:'인물 관계',later:'이후 사건 · 스포일러',join:'도전 코드',recent:'최근 도전 기록',best:'개인 최고 기록',board:'임무 게시판',people:'단원 기록장',skills:'기술 도감',practice:'훈련장',zone:'자유 도전',pick:'단원 선택',seed:'출동 준비'};
 let draft={zone:'forest',hero:0,seed:profile.challengeRecords.last?.seed??917204},lastEntry={};
 function openLedger(kind,index=lastEntry[kind]||0){
  const prev=ledgerState;
@@ -40,8 +40,9 @@ function openLedger(kind,index=lastEntry[kind]||0){
  }
  ledgerState={kind,index,from:prev?.from||mode};
  $('ledger').hidden=false;$('caption').textContent=headings[kind];$('spread').replaceChildren();$('ribbon').replaceChildren();
- $('sub').textContent=({join:'규칙 01 / 02　·　기본 난이도',recent:'최근 30판　·　최신순',best:'시드 · 단원 · 승패별 집계',zone:'1 / 3　전투 지역',pick:'2 / 3　단원',seed:'3 / 3　시드',skills:'발견한 기술 '+library().length+'　·　각성 '+profile.combinations.length,people:'함께한 단원 '+profile.collection.unlocked.length+' / 20',practice:'경험치와 전투 기록이 남지 않습니다',board:'기사단의 별　★ '+profile.stars})[kind];
- if(kind==='join')codePage(typeof index==='string'?index:'');
+ $('sub').textContent=({chronicle:'하제 마을부터 소시 마을까지　·　줄거리 포함',relations:'원작 인물 20명　·　후반부 내용 포함',later:'원작 참고 기록　·　플레이 범위 밖',join:'규칙 01 / 02　·　기본 난이도',recent:'최근 30판　·　최신순',best:'시드 · 단원 · 승패별 집계',zone:'1 / 3　전투 지역',pick:'2 / 3　단원',seed:'3 / 3　시드',skills:'발견한 기술 '+library().length+'　·　각성 '+profile.combinations.length,people:'함께한 단원 '+profile.collection.unlocked.length+' / 20',practice:'경험치와 전투 기록이 남지 않습니다',board:'기사단의 별　★ '+profile.stars})[kind];
+ if(['chronicle','relations','later'].includes(kind))readingRoom(kind,index);
+ else if(kind==='join')codePage(typeof index==='string'?index:'');
  else if(kind==='best'||kind==='recent')historyPage(kind==='best');
  else if(kind==='board'||kind==='zone')showBoard(kind);
  else if(kind==='seed')seedPage();
@@ -76,6 +77,7 @@ function showBoard(kind){
   el9(info,'p','최고 처치　'+p.bestKills+'　·　발견한 각성　'+p.combinations.length+'\n발견한 적　'+(p.collection.enemies.join(' · ')||'없음'));
   const field=el9(info,'label','전장 시드　');seedInput(field);boardExtras();
   foot('단원 기록장',()=>openLedger('people'));foot('기술 도감',()=>openLedger('skills'));
+  foot('원작 연표',()=>openLedger('chronicle'));
   foot('도입 다시 보기',()=>{closeLedger();setPath('story');$('seed').value=draft.seed;pages('intro')})
  }else{
   for(const [z,title] of Object.entries(regionNames)){
@@ -158,8 +160,9 @@ function displayEntries(kind,index){
   entries.forEach((b,j)=>b.classList.toggle('active',j===i));
   entries[i].scrollIntoView({block:'nearest'});mid.replaceChildren();info.replaceChildren();$('ribbon').replaceChildren();ledgerState.demo=null;
   const it=items[i],secret=!skills&&!profile.collection.unlocked.includes(i);
+  if(read)foot('인물 관계 · 스포일러',()=>openLedger('relations',i));
   if(secret||!skills&&!it.unlocked){
-   el9(mid,'h3',secret?'미확인 단원':it.name);el9(info,'p',secret?'이야기에서 만나면 기록됩니다.':it.unlockCondition);return
+   el9(mid,'h3',secret?'미확인 단원':it.name);el9(info,'p',secret?'현재 첫 임무에서 조작할 수 없습니다. 인물 관계에서 원작의 행적을 읽을 수 있습니다.':it.unlockCondition);return
   }
   const demo=surface(112,90);
   el9(mid,'h3',skills?it.title:it.name);mid.append(demo.canvas);
@@ -177,6 +180,7 @@ function displayEntries(kind,index){
    else if(it.passive&&canUse(it.hero))foot('훈련장에서 시험',()=>launch9('practice',it.hero),true)
   }else{
    const s=it.baseStats,r=it.bestRecord;
+   if(read&&[0,1,2,12,13].includes(i))row(memberNotes[i][0],i===2&&!knowsWater()?'아스타와 같은 신입. 마력은 크지만 물 마법을 제 뜻대로 다루기 어렵다.':i===13?'검은 폭우의 선배. 첫 급료를 받은 신입들을 성하 마을로 이끈다.':memberNotes[i][1]);
    row(it.role,'체력 '+s.hp+'　이속 '+s.speed+'　공격력 '+s.power+'\n거리 '+s.range+'　주기 '+s.period+'초');
    row('기본 공격',it.basicAttack);row('패시브',it.passiveSkill);
    row('궁극기　·　발견한 각성',it.ultimateSkill+'　/　'+it.awakening);
@@ -229,4 +233,78 @@ function animateLedger(t){
    if(id===2)track(c,19,y-12,16,'#79d9ff',t,5)
   }
  }
+}
+
+// Text-only reading room. Browsing never grants skills, party slots or chapter clears.
+const memberNotes=[
+ ['검은 폭우','마력이 없는 아스타는 유노와 마법제가 되겠다는 약속을 나눴다. 첫 임무에서는 마법을 가르는 검으로 동료들의 길을 연다.'],
+ ['금색의 여명','아스타와 같은 교회에서 자란 라이벌. 입단 시험 뒤에는 서로 다른 로브를 입는다. 이 시기의 유노가 쓰는 마법은 바람이다.'],
+ ['검은 폭우','실바 가문의 막내로 아스타와 동기다. 마력 자체는 크지만 조절에 어려움을 겪는다. 소시 마을에서 처음으로 주민들을 감싸는 방어 마법을 펼친다.'],
+ ['검은 폭우 · 단장','입단 시험에서 아스타를 받아들인 단장. 두 신입의 첫 임무를 선배 마그나에게 맡긴다.'],
+ ['검은 폭우 · 부단장','오랫동안 스페이드 왕국에 잠입해 있었다. 야미를 구출할 작전에서 아스타에게 악마의 힘을 다루는 법을 가르친다.'],
+ ['버밀리온 가문','푸에고레온의 누나. 동생이 자리를 비운 동안 홍련의 사자왕을 이끌고, 왕선 기사단의 지휘를 맡는다.'],
+ ['홍련의 사자왕 · 단장','왕도에서 아스타의 가능성을 인정한 왕족이다. 노젤과는 서로 다른 기사단을 이끄는 경쟁 관계다.'],
+ ['마법제','기사단들의 임무와 공적을 살핀다. 검은 폭우가 소시 마을을 지켜 얻은 별 하나가 아스타와 유노의 경쟁에 새 기준이 된다.'],
+ ['은익의 참수리 · 단장','노엘의 오빠이자 실바 가문의 장남. 가족 앞에서 위축되던 노엘이 직접 동료들을 지켜 내는 과정과 맞물린다.'],
+ ['금색의 여명 · 단장','유노가 선택한 기사단을 이끈다. 야미와 함께 율리우스에게 발탁된 인연이 있다.'],
+ ['마법기사단장 · 그림 마법','그림에 마법을 담는 최연소 단장. 왕선 기사단 선발 시험에서는 직접 팀을 이끌고 유노와 맞붙는다.'],
+ ['검은 폭우','번개 마법을 쓰는 전투광. 마궁 탐사에서 아스타와 노엘의 선배로 출동한다. 첫 사냥을 인솔한 마그나와는 자주 겨루는 사이다.'],
+ ['검은 폭우','아스타의 입단 의식을 맡은 선배. 소시 마을 촌장과 인연이 깊다. 마력이 얼마 남지 않은 상황에서 세 사람이 함께 반격할 방법을 찾는다.'],
+ ['검은 폭우','실 마법을 다루는 선배. 첫 급료를 받은 두 신입을 데리고 성하 마을로 나간다. 훗날 동료들을 위해 자신이 떠났던 마녀의 숲으로 돌아간다.'],
+ ['검은 폭우','공간 마법으로 먼 곳을 잇는다. 해저 신전에서 바네사와 함께 아스타의 이동과 공격을 돕는다.'],
+ ['검은 폭우','동료들에게 요리를 대접하고 양 모양의 솜 마법으로 싸운다. 왕도 습격 때 유노와 인연이 생긴다.'],
+ ['검은 폭우','거울 마법을 다룬다. 여동생 마리를 찾아갔다가 아이들이 사라진 사건으로 아스타와 함께 싸우게 된다.'],
+ ['검은 폭우','함정 마법을 준비해 상대의 허점을 노린다. 왕선 기사단 선발 시험에서 아스타와 미모사와 같은 팀으로 뛴다.'],
+ ['검은 새 네로','초반에는 아스타 곁을 맴도는 새로 알려져 있다. 소시 마을에서 찾아온 돌과 새의 정체는 훨씬 뒤에 이어지는 단서다.'],
+ ['금색의 여명','노엘의 사촌. 마궁에서 유노와 같은 기사단으로 움직인다. 식물 마법을 이용한 탐색과 치료로 동료들을 돕는다.']
+];
+const laterHistory=[
+ ['첫 급료','소시 마을에서의 공적으로 검은 폭우에 별 하나가 돌아온다. 첫 급료를 받은 두 신입은 바네사와 함께 성하 마을로 향한다.',[13,0,2]],
+ ['마궁 탐사','국경 부근에 나타난 마궁을 조사하러 검은 폭우와 금색의 여명이 파견된다. 이번에 두 신입과 동행하는 선배는 럭이다. 아스타와 유노가 서로 다른 기사단의 일원으로 재회한다.',[11,0,2,1,19]],
+ ['왕도 습격','마궁에서 돌아온 일행은 왕도에서 기사단장들과 만난다. 왕도를 덮친 습격으로 백야의 마안이 전면에 등장한다.',[6,8,7]],
+ ['사라진 아이들','아이들이 사라진 사건을 쫓던 아스타와 고슈가 백야의 마안과 맞닥뜨린다. 야미도 싸움에 합류한다.',[16,0,3]],
+ ['해저 신전','마석을 찾아 바닷속 신전으로 가는 길은 노엘의 물 마법에 달렸다. 신전 안에서는 실과 공간 마법이 아스타의 검을 적에게 닿게 한다.',[2,14,13,0]],
+ ['마녀의 숲','신전에서 다친 아스타의 두 팔을 고칠 방법을 찾던 바네사는 자신이 떠났던 숲으로 돌아간다. 동료의 운명을 바꾸려는 마음이 새로운 힘으로 이어진다.',[13,0]],
+ ['왕선 기사단','백야의 마안 본거지를 공략할 기사들을 뽑는다. 선발 시험에서는 평소 서로 다른 기사단에 있던 이들도 한 팀이 된다.',[17,19,0,10,1,5]],
+ ['엘프의 전생','본거지 공략 도중 왕국 전역에서 기사들의 몸에 다른 영혼이 깨어난다. 검은 새와 마석의 비밀도 과거의 사건으로 이어진다.',[9,7,18,0,1]],
+ ['하트 왕국','악마의 저주를 조사하러 간 일행은 하트 왕국과 협력한다. 스페이드 왕국의 위협에 대비해 각자의 마법을 단련한다.',[2,11,0]],
+ ['스페이드 왕국','두 기사단장이 끌려가고 부단장 나하트가 구출 작전을 준비한다. 아스타는 자신에게 반마법을 준 존재와 마주한다.',[3,9,4,0,1]],
+ ['이국의 수련과 결전','새로운 적에게 패한 아스타는 먼 나라에서 검술과 기를 다듬는다. 왕국을 지키는 유노와 동료들이 버틴 끝에 두 라이벌이 다시 나란히 선다.',[0,1,19]]
+];
+function readingRoom(kind,index){
+ const people=kind==='relations',later=kind==='later';
+ const first=[
+  ...stories.intro.slice(0,6).map(([title,text],i)=>[title,text,[[0,1],[0,1],[0,1],[1,0,3],[12,0],[0,2]][i]]),
+  ...chapters.map((ch,i)=>[['사냥과 안개','광장의 주민들','세 사람의 반격','촌장의 돌'][i],ch.event,[0,2,12]])
+ ];
+ const rows=people?memberNotes.map(([group,text],i)=>[roster[i][0],text,[i]]):later?laterHistory:first;
+ const list=el9($('spread'),'div','','entries historyList'),detail=el9($('spread'),'div','','readingPage');
+ const entries=rows.map(([title],i)=>btn9(list,title,()=>read(i),'entry'));
+ function read(i){
+  lastEntry[kind]=ledgerState.index=i;
+  entries.forEach((b,j)=>{b.classList.toggle('active',j===i);b.setAttribute('aria-pressed',String(j===i))});
+  entries[i].scrollIntoView({block:'nearest'});
+  const [title,text,ids]=rows[i];
+  detail.replaceChildren();
+  const chapter=i<6?[1,1,2,3,4,5][i]:chapters[i-6]?.no;
+  const label=people?memberNotes[i][0]:later?'후속 사건　·　읽기 전용':'단행본 '+(chapter<=7?1:2)+'권　·　제'+chapter+'화';
+  el9(detail,'small',label);
+  el9(detail,'h3',title);el9(detail,'p',text);
+  el9(detail,'b',people?'게임 출전':'관련 인물　·　선택하면 후반부 내용 포함');
+  if(people){
+   const availability=memberCard(i).storyAvailability;
+   const role=availability==='자유 도전'&&!canUse(i)?'첫 임무 조작 대상 아님':availability;
+   el9(detail,'p',role+(canUse(i)?'　·　훈련 가능':'　·　조작 잠김'),'names')
+  }else{
+   const names=el9(detail,'div','','names');
+   for(const id of ids){
+    const link=btn9(names,roster[id][0],()=>openLedger('relations',id));
+    link.title='인물 관계 보기 · 후반부 내용 포함'
+   }
+  }
+ }
+ read(rows[index]?index:0);
+ foot('임무 게시판',()=>openLedger('board'));
+ for(const k of ['chronicle','relations','later'])if(k!==kind)foot(k==='relations'?'인물 관계 · 스포일러':headings[k],()=>openLedger(k));
+ el9($('ribbon'),'span','↑ ↓　항목 이동')
 }

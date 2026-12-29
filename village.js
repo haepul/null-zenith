@@ -244,7 +244,23 @@ function regionFloor(c,x,y,t){
   if(g.area==='road'){
    const amount=clamp((310-g.p.y)/207,.2,1)*Math.min(1,t-g.enter);
    c.globalAlpha=amount;box(c,x,y,320,180,'#5d719945');c.globalAlpha=1;
-   mist(c,x,y,t,amount)
+   mist(c,x,y,t,amount);
+   if(g.story){
+    const age=g.mistCut===undefined?-1:t-g.mistCut;
+    const opening=clamp(age/.42,0,1);
+    for(const side of [-1,1]){
+     for(let i=0;i<6;i++){
+      const u=gate.x+side*(19+opening*46+i%2*6),v=gate.y+15+i*4;
+      oval(c,u,v,30,5,'#ccdfff52')
+     }
+    }
+    if(age>=0&&age<.23&&!minimal()){
+     const u=gate.x-23,v=gate.y+41,n=Math.min(1,age*10);
+     line(c,u,v,u+46*n,v-38*n,'#210f2d',3);
+     line(c,u,v,u+46*n,v-38*n,'#ff4461',2);
+     line(c,u,v,u+46*n,v-38*n,'#fff7bd')
+    }
+   }
   }
   return
  }

@@ -161,7 +161,7 @@ function landscape(row){
  return c.canvas
 }
 function drawIntro(c,b){
- const {row,time:t}=b;
+ const {time:t}=b,row=stories.intro[b.row][2];
  if(!settingsArt.has(row))settingsArt.set(row,landscape(row));
  c.drawImage(settingsArt.get(row),0,0);
  if(row===0){

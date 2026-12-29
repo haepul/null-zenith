@@ -47,3 +47,15 @@
 #spread .seed9{width:13cqw;padding:.6cqw 1cqw;color:#fff5c6;background:#443039;user-select:text;cursor:text}
 #consult{position:absolute;top:1.2cqw;right:3cqw;background:#203030;padding:.55cqw 1cqw;color:#ffe7b3;font-size:1.4cqw}
 #switchHero{margin-bottom:.8cqw;color:#ffd486;font-size:1.38cqw}
+#spread .historyList{width:27cqw}
+#spread .historyList .entry{height:4.45cqw;padding-inline:1.6cqw;line-height:1.35}
+#spread .historyList{counter-reset:entry}
+#spread .historyList .entry:before{counter-increment:entry;content:counter(entry,decimal-leading-zero);font:700 1.24cqw monospace;color:#86502a;letter-spacing:.06em}
+#spread .historyList .entry:is(.active,:hover,:focus-visible):before{color:#ffcf82}
+#spread .readingPage{flex:1;padding:3cqw 4cqw;color:#42282a;overflow:auto;border-left:.22cqw solid #aa7246;background:linear-gradient(90deg,#60331d1c,transparent 6%)}
+#spread .readingPage small,#spread .readingPage b{color:#83502c;font-size:1.32cqw;letter-spacing:.1em;margin:0}
+#spread .readingPage h3{font-size:2.6cqw;margin:.65cqw 0 1.6cqw;padding-bottom:1.1cqw;border-bottom:.18cqw solid #c99160}
+#spread .readingPage p{line-height:1.78;font-size:1.62cqw;min-height:8.8cqw;margin:0 0 1.3cqw}
+#spread .readingPage .names{min-height:0;margin:.36cqw 0;color:#30534a;font-size:1.45cqw}
+#spread .readingPage .names button{margin:.45cqw .6cqw 0 0;background:#d9b887;color:#342629;border-bottom:.2cqw solid #ad7949;font-size:1.35cqw;padding:.38cqw .68cqw}
+#spread .readingPage .names button:is(:hover,:focus-visible){background:#683532;color:#fff0cf}
