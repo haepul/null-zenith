@@ -117,6 +117,7 @@ window.addEventListener('keydown',e=>{
  if(ledgerState||mode==='lodge'){lodgeKey(e);return}
  if(mode==='choose'&&k==='KeyB'){openLedger('skills');return}
  if(mode==='result'&&$('copyBox').hidden&&!g.story&&k==='KeyC'){swapHero();return}
+ if(mode==='play'&&e.target===$('stop')&&(k==='Enter'||k==='Space')){e.target.click();return}
  if(mode==='play'&&g.training&&practiceKey(k))return;
  if(menuKey(e))return;
  if(mode==='play'&&g.notice>0&&k==='Enter'){g.notice=0;return}
