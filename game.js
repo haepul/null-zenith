@@ -108,7 +108,7 @@ window.addEventListener('keydown',e=>{
  if(mode==='pause'&&pauseFrom==='play'&&isWalk(k)){held.add(k);return}
  if(mode==='after'&&book.which==='intro'&&k==='KeyE'){
   if(!book.row&&!book.spoke){
-   book.spoke=true;$('storyline').textContent='유노　“누가 먼저 마법제가 되는지, 여기서 한 약속은 잊지 마.”';
+   book.spoke=true;showPagePortrait(1);$('storyline').textContent='유노　“누가 먼저 마법제가 되는지, 여기서 한 약속은 잊지 마.”';
    $('walkHint').textContent='E 다음';return
   }
   advance();return

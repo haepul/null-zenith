@@ -59,3 +59,20 @@
 #spread .readingPage .names{min-height:0;margin:.36cqw 0;color:#30534a;font-size:1.45cqw}
 #spread .readingPage .names button{margin:.45cqw .6cqw 0 0;background:#d9b887;color:#342629;border-bottom:.2cqw solid #ad7949;font-size:1.35cqw;padding:.38cqw .68cqw}
 #spread .readingPage .names button:is(:hover,:focus-visible){background:#683532;color:#fff0cf}
+
+/* The portrait atlas shares the roster order with the combat sprites. */
+.castPortrait{display:block;flex:none;width:4.25cqw;aspect-ratio:1;image-rendering:pixelated;background:#101024;box-shadow:0 0 0 .17cqw #161325,0 0 0 .34cqw #c29258;pointer-events:none}
+#spread .historyList.withFaces{width:26cqw}
+#spread .withFaces .entry{height:5.35cqw;padding:.5cqw 1.15cqw;gap:1.1cqw}
+#spread .withFaces .entry::before{display:none}
+#spread .withFaces .entry .castPortrait{height:4.1cqw;width:4.1cqw}
+#spread .castPage{padding:3.2cqw 2.75cqw;display:grid;grid-template-columns:20cqw 1fr;grid-template-rows:auto auto auto auto auto;align-content:center;column-gap:2.7cqw}
+#spread .castPage .castPortrait{grid-row:1/6;width:20cqw;align-self:center;box-shadow:0 0 0 .2cqw #e5b672,0 0 0 .55cqw #302033,0 .5cqw 0 .55cqw #794533}
+#spread .castPage h3{margin:.6cqw 0 1.15cqw;padding-bottom:.8cqw}
+#spread .castPage p{font-size:1.52cqw;line-height:1.62;min-height:0;margin-bottom:1.6cqw}
+#spread .castPage .names{font-size:1.32cqw}
+#after article:has(.castPortrait){min-height:11.6cqw;padding-left:12.5cqw;padding-right:1.7cqw;background:#101126fa;border-color:#bc935b}
+#after .castPortrait{position:absolute;left:1.35cqw;top:50%;transform:translateY(-50%);width:9.4cqw}
+#after article:has(.castPortrait) b{color:#ffda91}
+#talk:has(.castPortrait){display:flex;align-items:center;gap:1.25cqw;max-width:86cqw;padding:1cqw 1.7cqw 1cqw 1cqw;line-height:1.45}
+#talk .castPortrait{width:6.5cqw}

@@ -91,7 +91,7 @@ function returnHome(){
 function interact(){
  if(!nearby||mode!=='lodge'||ledgerState)return;
  if(nearby.text){
-  $('talk').textContent=nearby.name+'　“'+nearby.text+'”';$('talk').hidden=false;
+  $('talk').textContent=nearby.name+'　“'+nearby.text+'”';$('talk').prepend(portraitTile(nearby.id));$('talk').hidden=false;
   lodge.talkUntil=lodge.t+3.5;return
  }
  openLedger(nearby.key)

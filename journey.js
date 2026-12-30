@@ -29,6 +29,8 @@ function readPage(){
  const pages=stories[book.which],entry=pages[book.row];
  $('chapter').textContent=entry[0]+'　 '+(book.row+1)+' / '+pages.length;
  $('storyline').textContent=entry[1];
+ const cast=book.which==='intro'?[0,0,1,3,12,2,12]:[12,0,12,2];
+ showPagePortrait(cast[book.row]??entry[2]?.[0]??0);
  $('next').textContent=(book.row<pages.length-1?'다음':book.which==='intro'?'출동':book.which==='return'?'귀환':'거점으로')+'　Enter'
 }
 function advance(skip=false){

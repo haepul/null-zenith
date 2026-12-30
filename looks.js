@@ -94,3 +94,30 @@ roster.forEach((_,i)=>poses[i]=makePoses(i));
 applyHero(chosen);
 loadPicture('team');
 loadPicture('faces');
+
+// Each painted row has slightly different gutters. Keep the last shoulder pixel in frame.
+const portraitAtlas=loadPicture('portraits');
+const portraitX=[12,291,569,848,1130],portraitY=[14,288,558,842];
+function paintPortrait(c,id,x,y,size){
+ if(!portraitAtlas.naturalWidth)return false;
+ c.imageSmoothingEnabled=false;
+ c.drawImage(portraitAtlas,portraitX[id%5],portraitY[Math.floor(id/5)],260,260,x,y,size,size);
+ return true
+}
+function portraitTile(id){
+ const c=surface(260,260),tile=c.canvas;
+ tile.className='castPortrait';tile.dataset.member=id;
+ tile.setAttribute('aria-hidden','true');
+ if(!paintPortrait(c,id,0,0,260)){
+  // The existing pixel figure keeps the page usable on slow or failed image loads.
+  box(c,0,0,260,260,'#121126');
+  c.drawImage(figure(id,1,-1),2,4,256,256);
+  if(!portraitAtlas.complete)portraitAtlas.addEventListener('load',()=>paintPortrait(c,id,0,0,260),{once:true})
+ }
+ return tile
+}
+function showPagePortrait(id){
+ const panel=$('after').querySelector('article');
+ panel.querySelector('.castPortrait')?.remove();
+ panel.prepend(portraitTile(id))
+}

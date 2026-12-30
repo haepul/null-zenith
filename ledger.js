@@ -145,13 +145,16 @@ function displayEntries(kind,index){
   const secret=!skills&&!profile.collection.unlocked.includes(i),locked=!skills&&!it.unlocked;
   const b=btn9(list,'',()=>inspect(i),'entry',locked&&!read);entries.push(b);
   if(secret)b.style.order=2;else if(locked)b.style.order=1;
-  const c=surface(32,32);
-  if(skills){c.scale(2,2);engraving(c,it.id)}
-  else{
-   c.drawImage(figure(i,0,-1),0,1);
-   if(secret){c.globalCompositeOperation='source-in';box(c,0,0,32,32,'#433939')}
-  }
-  b.append(c.canvas);el9(b,'span',skills?it.title:secret?'미확인':it.name);
+  if(skills||secret){
+   const c=surface(32,32);
+   if(skills){c.scale(2,2);engraving(c,it.id)}
+   else{
+    c.drawImage(figure(i,0,-1),0,1);
+    c.globalCompositeOperation='source-in';box(c,0,0,32,32,'#433939')
+   }
+   b.append(c.canvas)
+  }else b.append(portraitTile(i));
+  el9(b,'span',skills?it.title:secret?'미확인':it.name);
   if(locked)el9(b,'small','잠김')
  }
  inspect(index);
@@ -279,13 +282,20 @@ function readingRoom(kind,index){
  ];
  const rows=people?memberNotes.map(([group,text],i)=>[roster[i][0],text,[i]]):later?laterHistory:first;
  const list=el9($('spread'),'div','','entries historyList'),detail=el9($('spread'),'div','','readingPage');
- const entries=rows.map(([title],i)=>btn9(list,title,()=>read(i),'entry'));
+ list.classList.toggle('withFaces',people);
+ detail.classList.toggle('castPage',people);
+ const entries=rows.map(([title],i)=>{
+  const button=btn9(list,title,()=>read(i),'entry');
+  if(people)button.prepend(portraitTile(i));
+  return button
+ });
  function read(i){
   lastEntry[kind]=ledgerState.index=i;
   entries.forEach((b,j)=>{b.classList.toggle('active',j===i);b.setAttribute('aria-pressed',String(j===i))});
   entries[i].scrollIntoView({block:'nearest'});
   const [title,text,ids]=rows[i];
   detail.replaceChildren();
+  if(people)detail.append(portraitTile(i));
   const chapter=i<6?[1,1,2,3,4,5][i]:chapters[i-6]?.no;
   const label=people?memberNotes[i][0]:later?'후속 사건　·　읽기 전용':'단행본 '+(chapter<=7?1:2)+'권　·　제'+chapter+'화';
   el9(detail,'small',label);

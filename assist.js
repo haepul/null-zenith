@@ -70,13 +70,21 @@ function companion(c,t){
  c.restore()
 }
 function cutImage(a,age){
- const c=illustration,fire=a.key==='fire',pic=pictures.team;
+ const c=illustration,pic=pictures.team;
  c.clearRect(0,0,360,180);
  c.save();c.beginPath();
  c.moveTo(0,8);c.lineTo(356,0);c.lineTo(316,54);c.lineTo(339,49);
  c.lineTo(288,114);c.lineTo(307,111);c.lineTo(256,169);c.lineTo(0,175);c.closePath();
  c.fillStyle=a.ink;c.fill();c.clip();
- if(pic?.naturalWidth){
+ if(portraitAtlas.naturalWidth){
+  const shift=Math.round(8*Math.min(1,age*2));
+  box(c,0,0,360,180,'#101025');
+  paintPortrait(c,a.id,10+shift,-34,238);
+  for(let j=0;j<4;j++){
+   const edge=274+15*j;
+   line(c,edge+44,0,edge-40,180,j%2?a.color:a.ink,j%2?2:10)
+  }
+ }else if(pic?.naturalWidth){
   const u=Math.round(a.id%5*354.8)+11,v=Math.round(Math.floor(a.id/5)*221.75)+10;
   const drift=Math.round(Math.min(age,1.5)*9);
   c.imageSmoothingEnabled=false;
@@ -86,7 +94,7 @@ function cutImage(a,age){
  }
  for(let i=0;i<19;i++){
   const u=(age*300+i*53)%457-80,v=(i*137)%164;
-  if(v>25&&v<115&&u>35&&u<235)continue;
+  if(u>0&&u<244&&v<134)continue;
   c.fillStyle=i%3?a.color:a.light;
   c.fillRect(u,v,10+(i*13)%58,1+i%3)
  }
