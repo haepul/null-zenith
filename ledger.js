@@ -41,7 +41,8 @@ function openLedger(kind,index=lastEntry[kind]||0){
  ledgerState={kind,index,from:prev?.from||mode};
  $('ledger').hidden=false;$('caption').textContent=headings[kind];$('spread').replaceChildren();$('ribbon').replaceChildren();
  $('sub').textContent=({chronicle:'하제 마을부터 소시 마을까지　·　줄거리 포함',relations:'원작 인물 20명　·　후반부 내용 포함',later:'원작 참고 기록　·　플레이 범위 밖',join:'규칙 01 / 02　·　기본 난이도',recent:'최근 30판　·　최신순',best:'시드 · 단원 · 승패별 집계',zone:'1 / 3　전투 지역',pick:'2 / 3　단원',seed:'3 / 3　시드',skills:'발견한 기술 '+library().length+'　·　각성 '+profile.combinations.length,people:'함께한 단원 '+profile.collection.unlocked.length+' / 20',practice:'경험치와 전투 기록이 남지 않습니다',board:'기사단의 별　★ '+profile.stars})[kind];
- if(['chronicle','relations','later'].includes(kind))readingRoom(kind,index);
+ if(kind==='house')showHouse();
+ else if(['chronicle','relations','later'].includes(kind))readingRoom(kind,index);
  else if(kind==='join')codePage(typeof index==='string'?index:'');
  else if(kind==='best'||kind==='recent')historyPage(kind==='best');
  else if(kind==='board'||kind==='zone')showBoard(kind);
@@ -78,6 +79,7 @@ function showBoard(kind){
   const field=el9(info,'label','전장 시드　');seedInput(field);boardExtras();
   foot('단원 기록장',()=>openLedger('people'));foot('기술 도감',()=>openLedger('skills'));
   foot('원작 연표',()=>openLedger('chronicle'));
+  foot('외전 · 열세 번째 집',()=>openLedger('house')).className='letter13';
   foot('도입 다시 보기',()=>{closeLedger();setPath('story');$('seed').value=draft.seed;pages('intro')})
  }else{
   for(const [z,title] of Object.entries(regionNames)){
@@ -316,5 +318,6 @@ function readingRoom(kind,index){
  read(rows[index]?index:0);
  foot('임무 게시판',()=>openLedger('board'));
  for(const k of ['chronicle','relations','later'])if(k!==kind)foot(k==='relations'?'인물 관계 · 스포일러':headings[k],()=>openLedger(k));
+ if(later)foot('외전 · 열세 번째 집',()=>openLedger('house')).className='letter13';
  el9($('ribbon'),'span','↑ ↓　항목 이동')
 }

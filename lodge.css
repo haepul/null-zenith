@@ -76,3 +76,24 @@
 #after article:has(.castPortrait) b{color:#ffda91}
 #talk:has(.castPortrait){display:flex;align-items:center;gap:1.25cqw;max-width:86cqw;padding:1cqw 1.7cqw 1cqw 1cqw;line-height:1.45}
 #talk .castPortrait{width:6.5cqw}
+
+#ribbon .letter13{color:#ffdb8e;border:.14cqw solid #cb915c}
+#ribbon b{color:#ffe3aa;font-size:1.4cqw}
+.houseScene{display:grid;grid-template-columns:27cqw 1fr;width:100%;background:linear-gradient(90deg,#b668361a,transparent 47%),#f4dfb6}
+.houseFace{display:flex;flex-direction:column;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,#ffffff04 0 .16cqw,transparent .16cqw 1.6cqw),#1c2637;color:#ffdfaa;border-right:.36cqw solid #c19962;box-shadow:inset 0 0 4cqw #0e1225}
+.houseFace .castPortrait,.seal13{width:20.7cqw;box-shadow:0 0 0 .27cqw #181626,0 0 0 .48cqw #ca965c,0 .65cqw 0 .52cqw #0e1320}
+.houseFace b{margin-top:2.65cqw;font-size:1.66cqw}
+.seal13{height:14cqw;display:grid;place-items:center;font:8cqw/1 Georgia,serif;color:#f7ce89;background:#7b332b}
+.houseText{align-self:center;margin:0 3.3cqw;min-width:0}
+.houseText small{display:block;font-size:1.4cqw;color:#875032;letter-spacing:.07cqw}
+#spread .houseText h3{font-size:2.5cqw;margin:.7cqw 0 1.2cqw;border-bottom:.15cqw solid #c09460;padding-bottom:.9cqw}
+#spread .houseText p{margin:0 0 1.45cqw;font-size:1.65cqw;line-height:1.65}
+.houseText blockquote{margin:0;border-left:.4cqw solid #b47544;background:#ffedc8;padding:1.1cqw 1.35cqw;font-size:1.8cqw;line-height:1.62;color:#203942;word-break:keep-all}
+.houseProgress{display:flex;gap:.48cqw;margin-top:2.1cqw}
+.houseProgress i{flex:1;height:.34cqw;background:#d8b989}
+.houseProgress .lit{background:#994333}
+.houseList{width:100%;display:grid;grid-template-columns:repeat(3,1fr);padding:2.6cqw;gap:.9cqw;background:#ead2a3}
+#ledger .houseList button,#ledger .houseChoice{background:#fff0ce;color:#61392e;text-align:left;border-left:.4cqw solid #ac6549;font-size:1.54cqw;padding:1cqw 1.3cqw}
+#ledger .houseChoice{display:block;width:100%;margin-top:.85cqw}
+#ledger .houseList button:disabled{color:#79654d;background:#ddc599;border-color:#c9a678}
+#ledger :is(.houseList button,.houseChoice):is([aria-current],[aria-pressed],:enabled:hover,:focus-visible){background:#73332d;color:#fff1c9;border-color:#eaad64}

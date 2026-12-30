@@ -102,6 +102,10 @@ function lodgeKey(e){
  const k=e.code;
  if(ledgerState){
   if(k==='Escape'||k==='KeyB'&&ledgerState.kind==='skills'){closeLedger();return}
+  if(ledgerState.kind==='house'){
+   if(k==='ArrowRight'||k==='ArrowLeft'){ledgerState.step?.(k==='ArrowRight'?1:-1);return}
+   if(ledgerState.answer&&['Digit1','Digit2','Numpad1','Numpad2'].includes(k)){ledgerState.answer(Number(k.at(-1))-1);return}
+  }
   if(k==='Tab'){
    e.preventDefault();
    const controls=[...$('ledger').querySelectorAll('button:enabled,input:enabled')].filter(el=>el.getClientRects().length);
