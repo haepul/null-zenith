@@ -11,6 +11,8 @@ function beginDrill(){
 }
 function arrange(n){
  const p=g.p;
+ // A queued dodge belongs to the previous drill setup. Keep the cooldown.
+ g.buffer=0;g.evade=null;
  Object.assign(p,{x:346,y:272,dx:1,dy:0,dash:0,attack:null,cast:0,attacks:0});
  for(const s of Object.values(g.skills))s.wait=.32;
  for(const key of ['bolts','storms','echoes','marks','labels','waves','trails','rings','dust'])g[key]=[];
