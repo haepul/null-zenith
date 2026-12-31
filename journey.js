@@ -85,7 +85,7 @@ function toReport(){
 $('toReport').onclick=()=>toReport();
 const routes=Array.from($('routes').children);
 function focusRoute(i){
- route=(i+3)%3;
+ route=i;
  routes.forEach((el,n)=>el.classList.toggle('selected',n===route))
 }
 function retry(i){
@@ -96,7 +96,11 @@ function retry(i){
  fieldStudy?.record('retry',{sameSeed:i===0});
  start(undefined,i===0?g.rules:RULESET)
 }
-routes.forEach((el,i)=>{el.onclick=()=>retry(i);el.onpointermove=()=>focusRoute(i)});
+routes.forEach((el,i)=>{
+ el.onclick=()=>retry(i);
+ el.onfocus=()=>focusRoute(i);
+ el.onpointermove=()=>el.focus({preventScroll:true});
+});
 function menuKey(e){
  const k=e.code;
  if(mode==='titleScreen'){if(k==='Enter'||k==='Space')show('home');return true}
@@ -114,12 +118,11 @@ function menuKey(e){
  if(mode==='result'){
   if(!$('copyBox').hidden){if(k==='Escape'||k==='Enter')$('closeCopy').click();return true}
   if(k==='Tab')return true;
-  if(k.startsWith('Arrow'))document.activeElement?.blur();
   if((k==='Enter'||k==='Space')&&document.activeElement.matches('#result button')){
    document.activeElement.click();return true
   }
-  if(['ArrowLeft','ArrowUp','KeyA','KeyW'].includes(k))focusRoute(route-1);
-  if(['ArrowRight','ArrowDown','KeyD','KeyS','Tab'].includes(k)){e.preventDefault();focusRoute(route+1)}
+  const direction={ArrowLeft:-1,ArrowUp:-1,KeyA:-1,KeyW:-1,ArrowRight:1,ArrowDown:1,KeyD:1,KeyS:1}[k];
+  if(direction)routes[(route+direction+routes.length)%routes.length].focus({preventScroll:true});
   if(k==='Enter'||k==='Space')retry(route);
   if(k==='Escape')retry(2);
   return true

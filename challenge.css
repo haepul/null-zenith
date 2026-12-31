@@ -33,7 +33,7 @@
 #shareBar #copyStatus:not(:empty)~span,#awardLine:not(:empty)~#advice{display:none}
 #result #routes{margin:.1cqw 0 0;display:flex;gap:.35cqw;padding:0 .65cqw .65cqw;justify-content:stretch}
 #result #routes button,#result #switchHero{cursor:pointer;font-size:1.42cqw;font-weight:bold;padding:.7cqw 0;height:3.65cqw;margin:0;flex:1;border:0;background:#324349;color:#ffe7bf}
-#result #routes button.selected,#result #routes button:hover,#result #switchHero:hover{background:#a64432;color:#fff3d9}
+#result #routes button.selected,#result #switchHero:hover{background:#a64432;color:#fff3d9}
 #result #routes:has(+ #switchHero:not([hidden])){margin-right:18.5cqw}
 #result #switchHero{position:absolute;right:.65cqw;bottom:.65cqw;width:18.1cqw}
 #result #copyBox{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:1.4cqw;background:#101d26ed}
