@@ -202,6 +202,10 @@ function forest(c,map,x,y,t,p){
   for(const o of g.drops){
    oval(c,o.x,o.y,4,2,'#25494499');
    const b=o.y-5+Math.sin(t*6+o.x);
+   if(o.swept&&!minimal()&&$('particles').checked){
+    const a=bearing(p,o),u=Math.cos(a),v=Math.sin(a);
+    for(const n of [5,8,11])box(c,o.x+u*n-1,b+v*n-1,2,2,n===5?'#feeca2':'#61e8ca')
+   }
    if(!o.pull&&dist(p,o)<80&&Math.sin(t*6+o.x)>.2){
     line(c,o.x-2,b-8,o.x+2,b-8,'#fcffaf');line(c,o.x,b-10,o.x,b-6,'#fcffaf')
    }

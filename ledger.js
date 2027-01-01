@@ -40,7 +40,7 @@ function openLedger(kind,index=lastEntry[kind]||0){
  }
  ledgerState={kind,index,from:prev?.from||mode};
  $('ledger').hidden=false;$('caption').textContent=headings[kind];$('spread').replaceChildren();$('ribbon').replaceChildren();
- $('sub').textContent=({chronicle:'하제 마을부터 소시 마을까지　·　줄거리 포함',relations:'원작 인물 20명　·　후반부 내용 포함',later:'원작 참고 기록　·　플레이 범위 밖',join:'규칙 01 / 02　·　기본 난이도',recent:'최근 30판　·　최신순',best:'시드 · 단원 · 승패별 집계',zone:'1 / 3　전투 지역',pick:'2 / 3　단원',seed:'3 / 3　시드',skills:'발견한 기술 '+library().length+'　·　각성 '+profile.combinations.length,people:'함께한 단원 '+profile.collection.unlocked.length+' / 20',practice:'경험치와 전투 기록이 남지 않습니다',board:'기사단의 별　★ '+profile.stars})[kind];
+ $('sub').textContent=({chronicle:'하제 마을부터 소시 마을까지　·　줄거리 포함',relations:'원작 인물 20명　·　후반부 내용 포함',later:'원작 참고 기록　·　플레이 범위 밖',join:'규칙 01 / 02 / 03　·　기본 난이도',recent:'최근 30판　·　최신순',best:'시드 · 단원 · 승패별 집계',zone:'1 / 3　전투 지역',pick:'2 / 3　단원',seed:'3 / 3　시드',skills:'발견한 기술 '+library().length+'　·　각성 '+profile.combinations.length,people:'함께한 단원 '+profile.collection.unlocked.length+' / 20',practice:'경험치와 전투 기록이 남지 않습니다',board:'기사단의 별　★ '+profile.stars})[kind];
  if(kind==='house')showHouse();
  else if(['chronicle','relations','later'].includes(kind))readingRoom(kind,index);
  else if(kind==='join')codePage(typeof index==='string'?index:'');

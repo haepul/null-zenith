@@ -317,6 +317,7 @@ function tick(){
   g[k]=g[k].filter(o=>o.ttl>0)
  }
  guideTick();
+ if(g.sweep)sweepCrystals();
  if(!p.hp||g.safe===0||(!g.story&&!g.siege&&!g.training&&g.ticks>=10800))finish();
  else if(p.xp>=p.need)choose()
 }

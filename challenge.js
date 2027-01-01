@@ -1,6 +1,6 @@
 'use strict';
 const demoVersion='Demo v0.1.0';
-const RULESET='02',difficulty='기본';
+const RULESET='03',difficulty='기본';
 const missions10={
  forest:{key:'F01',name:'첫 임무의 숲',goal:'멧돼지 무리에서 90초 생존'},
  soshi:{key:'V01',name:'소시 마을',goal:'얼음 기둥 6개 파괴 후 주민을 지켜 파수꾼 격파'},
@@ -12,7 +12,7 @@ function decodeChallenge(value){
  const fmt={error:'도전 코드의 형식을 확인해 주세요.'};
  const m=/^NZ-(\d{2})-([A-Z]\d{2})-(\d+)(-F)?$/.exec(text);
  if(!m)return fmt;
- if(m[1]!==RULESET&&m[1]!=='01')return {error:'다른 전투 버전에서 만들어진 코드입니다.'};
+ if(!['01','02',RULESET].includes(m[1]))return {error:'다른 전투 버전에서 만들어진 코드입니다.'};
  const zone=Object.keys(missions10).find(z=>missions10[z].key===m[2]);
  if(!zone)return {error:'존재하지 않는 전투 지역입니다.'};
  if(m[3].length>9)return {error:'시드는 0부터 999999999까지 입력해 주세요.'};

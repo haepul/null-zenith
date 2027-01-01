@@ -1,7 +1,7 @@
 'use strict';
 function beginGuide(){
  g.guidance={shown:new Set(),key:'',text:'',until:0,steps:[],stride:0};
- g.collected=-5;g.evadeAt=-5
+ g.collected=-5;g.evadeAt=-5;g.sweep=null
 }
 function learned(key){
  if(g.training||profile.tips?.[key])return;
@@ -48,7 +48,8 @@ function guideUI(){
  box.classList.toggle('danger',h.key==='dodge');
  xp.hidden=g.training||!!g.kit||g.map.town;
  if(!xp.hidden){
-  const label='◆  경험치  '+p.xp+' / '+(isFinite(p.need)?p.need:'완성');
+  const extra=g.sweep?'　흡수 '+Math.ceil((g.sweep.until-g.ticks)*step)+'초 · '+g.sweep.left+'개':'';
+  const label='◆  경험치  '+p.xp+' / '+(isFinite(p.need)?p.need:'완성')+extra;
   if(xp.textContent!==label)xp.textContent=label
  }
  $('xp').classList.toggle('picked',g.time-g.collected<.28)
@@ -64,7 +65,26 @@ function beginEvade(){
 function confirmEvade(){
  g.evadeAt=g.time;g.evade=null;
  fieldStudy?.record('dodgeSuccess');learned('dodge');
- tip('clear','회피 성공',.72,true)
+ if(g.rules==='03'&&!g.training&&!g.map.town&&(!g.story||g.area==='forest')){
+  g.sweep={until:g.ticks+Math.round(4/step),left:2};
+  tip('clear','회피 성공　·　4초간 결정 최대 2개 추가 흡수',1.45,true)
+ }else tip('clear','회피 성공',.72,true)
+}
+// Pull existing drops only. Normal pickups never spend the two bonus slots.
+function sweepCrystals(){
+ const s=g.sweep,p=g.p;
+ if(g.ticks>=s.until||g.map.town||g.area==='road'){g.sweep=null;return}
+ while(s.left){
+  let nearest=null,limit=p.magnet+36;
+  for(const o of g.drops){
+   if(o.pull)continue;
+   const d=dist(o,p);
+   if(d>=p.magnet&&d<limit){nearest=o;limit=d}
+  }
+  if(!nearest)return;
+  nearest.pull=nearest.swept=true;s.left--
+ }
+ g.sweep=null
 }
 function canEvade(){
  const v=g.evade;
