@@ -40,7 +40,50 @@ function guideTick(){
  else if(g.drops.length)tip('gem','◆　결정에 다가가 경험치 획득',2.3);
  else if(g.time>=10&&nearest(90)&&g.support==='fire'&&!g.cool.fire)tip('support','K　마그나의 화염 지원',2.3)
 }
+// The current chain expires in simulation time, including the last valid hit tick.
+const streakMedals=[
+ {goal:3,name:'동메달',colors:['#87442c','#e68c50','#ffcb92']},
+ {goal:5,name:'은메달',colors:['#506383','#a9c8e3','#f4ffff']},
+ {goal:10,name:'금메달',colors:['#a85a20','#ffbf32','#fff295']}
+];
+function streakMedal(n){return streakMedals.findLast(m=>n>=m.goal)}
+function medalIcon(m){
+ if(m.icon)return m.icon;
+ const c=surface(11,13),colors=['#251c33','#af3542','#ff6761',...m.colors];
+ const pattern=[
+  '01110 01110',' 021101120 ','  0211120  ','   00000   ',
+  '  0555440  ',' 054444430 ',' 054454430 ',' 054555430 ',
+  ' 044454430 ',' 034444330 ','  0333330  ','   00000   '
+ ];
+ pattern.forEach((row,y)=>[...row].forEach((v,x)=>{if(v!==' ')box(c,x,y,1,1,colors[v])}));
+ m.icon=c.canvas;return m.icon
+}
+function streakUI(){
+ const panel=$('streak'),left=streakTicks-(g.ticks-g.killTick);
+ if(g.training||g.map.town||g.area==='road'||left<0||!g.streak){
+  if(!panel.hidden)panel.hidden=true;
+  return
+ }
+ if(panel.hidden)panel.hidden=false;
+ if(panel.dataset.count!==String(g.streak)){
+  const medal=streakMedal(g.streak),next=streakMedals.find(m=>m.goal>g.streak);
+  panel.dataset.count=g.streak;
+  $('chainCount').textContent=g.streak+'연속';
+  $('chainGoal').textContent=next?next.name+'까지 '+(next.goal-g.streak):medal.name;
+  const icon=$('chainIcon');
+  icon.hidden=!medal;
+  if(medal){
+   const c=icon.getContext('2d');c.clearRect(0,0,11,13);c.drawImage(medalIcon(medal),0,0);
+   icon.setAttribute('aria-label',medal.name)
+  }
+ }
+ const time=(Math.ceil(left*step*10)/10).toFixed(1)+'초';
+ if($('chainTime').textContent!==time)$('chainTime').textContent=time;
+ panel.classList.toggle('urgent',left<=streakTicks/3);
+ $('chainBar').style.transform='scaleX('+left/streakTicks+')'
+}
 function guideUI(){
+ streakUI();
  const p=g.p,h=g.guidance,box=$('oneHint'),xp=$('crystals');
  const shown=!g.training&&!g.map.town&&g.area!=='road'&&g.time<h.until&&!g.notice&&!g.assist;
  box.hidden=!shown;

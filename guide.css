@@ -35,3 +35,13 @@ body{background:#080b19}
 #hud #actions #evade.ready,#hud #actions .lit{border-color:#8fefda}
 #hud .growth #xp{background:linear-gradient(#b5ffe7 50%,#48c9b3 50%)}
 #hud .growth #xp.picked{background:#efffc6}
+
+/* Reserve the strip below the hunt counter and above the support cut-in. */
+#streak{position:absolute;right:1.25cqw;top:5.2cqw;height:3.85cqw;display:flex;align-items:center;gap:.65cqw;padding:0 .8cqw .28cqw;white-space:nowrap;background:#111329ef;box-shadow:inset 0 .16cqw #ac8153,0 .25cqw #090b1b80;color:#ffdd91;pointer-events:none}
+#chainIcon{width:2.4cqw;height:auto}
+#chainCount{font-size:1.56cqw}
+#chainGoal{font-size:1.29cqw;color:#fff1d4}
+#chainTime{color:var(--mint);width:4.4cqw;text-align:right;font-size:1.35cqw;font-variant-numeric:tabular-nums}
+#chainBar{position:absolute;bottom:0;left:0;height:.32cqw;width:100%;background:var(--mint);transform-origin:left}
+#streak.urgent #chainTime{color:#ffab7a}
+#streak.urgent #chainBar{background:#ff9358}

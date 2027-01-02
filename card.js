@@ -34,7 +34,12 @@ function paintCard(r,improvements){
   if(i%3)px(x-5,y,1,24,'#ceb180');
   text(label,x,y+4,21,'#704f39');
   if(improved)text('▲ 갱신',x+74,y+4,17,cardRed,'right');
-  text(value,x,y+18,34,improved?cardRed:cardInk)
+  text(value,x,y+18,34,improved?cardRed:cardInk);
+  const medal=key==='combo'&&streakMedal(value);
+  if(medal){
+   c.drawImage(medalIcon(medal),(x+30)*3,(y+12)*3,33,39);
+   text(medal.name,x+43,y+18,21,cardRed)
+  }
  });
  px(118,101,255,1,'#b99766');
  text('습득 기술',119,110,21,'#764e34');
@@ -55,9 +60,10 @@ function paintCard(r,improvements){
  text('시드 '+r.seed,371,191,20,'#c5ded1','right')
 }
 function shareText(r){
+ const medal=streakMedal(r.combo);
  return ['Null & Zenith · '+demoVersion,r.area+' · '+(r.won?'성공':'실패')+' · '+roster[r.hero][0],
   '전투 시간 '+duration10(r.time)+' · 처치 '+r.kills+' · 레벨 '+r.level,
-  '최대 연속 '+r.combo+' · 받은 피해 '+r.damage+' · 회피 '+r.dodges+'회',
+  '최대 연속 '+r.combo+(medal?' ('+medal.name+')':'')+' · 받은 피해 '+r.damage+' · 회피 '+r.dodges+'회',
   '기술 '+r.learned.map(v=>v.name+' Lv.'+v.level).join(', '),
   '마지막 피격 '+(r.reason||'없음'),'각성 '+(r.awake.join(' · ')||'없음'),'도전 코드 '+r.code].join('\n')
 }

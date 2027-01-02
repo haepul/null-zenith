@@ -1,4 +1,5 @@
 'use strict';
+const streakTicks=Math.round(3/step);
 function setPath(mode,id=mode==='wind'?1:0){
  pathMode=mode;
  for(const b of $('paths').children)b.setAttribute('aria-pressed',b.dataset.path===mode);
@@ -148,7 +149,7 @@ function impact(e,damage,a,k,tint,freeze=0,heavy=false,source=null,kind=''){
  if(e.hp<=0){
   tone('defeat');fieldStudy?.record('kill');
   if(g.kit)memberKill(e);
-  g.streak=g.ticks-g.killTick<=360?g.streak+1:1;g.killTick=g.ticks;
+  g.streak=g.ticks-g.killTick<=streakTicks?g.streak+1:1;g.killTick=g.ticks;
   g.comboBest=Math.max(g.comboBest,g.streak);
   g.kills++;if(g.story&&e.t===2&&!g.map.town)g.p.hp=Math.min(g.p.max,g.p.hp+14);charge(e.t===2?12:2);
   if(!e.boss&&!e.pillar)g.drops.push({x:e.x,y:e.y,value:[1,2,6][e.t],pull:false})
